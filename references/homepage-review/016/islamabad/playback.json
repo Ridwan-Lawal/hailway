@@ -1,0 +1,580 @@
+[
+  {
+    "stage": "production",
+    "width": 1440,
+    "mode": "fresh",
+    "result": {
+      "/ hero": {
+        "peak": 71.99,
+        "samples": 75,
+        "t": 454,
+        "transform": "matrix(1, 0, -0.0874746, 1, 71.9888, 0)",
+        "translate": "none",
+        "clip": "none"
+      },
+      "/ photo": {
+        "peak": 66.23,
+        "samples": 75,
+        "t": 455,
+        "transform": "matrix(1.14, 0, 0, 1.14, 66.2285, 0)",
+        "translate": "none",
+        "clip": "none"
+      }
+    }
+  },
+  {
+    "stage": "production",
+    "width": 1440,
+    "mode": "cached",
+    "result": {
+      "/ hero": {
+        "peak": 72,
+        "samples": 71,
+        "t": 177,
+        "transform": "matrix(1, 0, -0.0874887, 1, 72, 0)",
+        "translate": "none",
+        "clip": "none"
+      },
+      "/ photo": {
+        "peak": 66.24,
+        "samples": 71,
+        "t": 177,
+        "transform": "matrix(1.14, 0, 0, 1.14, 66.2391, 0)",
+        "translate": "none",
+        "clip": "none"
+      }
+    }
+  },
+  {
+    "stage": "production",
+    "width": 1440,
+    "mode": "hard",
+    "result": {
+      "/ hero": {
+        "peak": 71.99,
+        "samples": 70,
+        "t": 213,
+        "transform": "matrix(1, 0, -0.0874799, 1, 71.9931, 0)",
+        "translate": "none",
+        "clip": "none"
+      },
+      "/ photo": {
+        "peak": 66.23,
+        "samples": 70,
+        "t": 213,
+        "transform": "matrix(1.14, 0, 0, 1.14, 66.2324, 0)",
+        "translate": "none",
+        "clip": "none"
+      }
+    }
+  },
+  {
+    "stage": "production",
+    "width": 1440,
+    "mode": "slow",
+    "result": {
+      "/ hero": {
+        "peak": 71.97,
+        "samples": 61,
+        "t": 2681,
+        "transform": "matrix(1, 0, -0.0874517, 1, 71.97, 0)",
+        "translate": "none",
+        "clip": "none"
+      },
+      "/ photo": {
+        "peak": 66.21,
+        "samples": 61,
+        "t": 2682,
+        "transform": "matrix(1.1399, 0, 0, 1.1399, 66.2112, 0)",
+        "translate": "none",
+        "clip": "none"
+      }
+    }
+  },
+  {
+    "stage": "production",
+    "width": 1440,
+    "mode": "navigation",
+    "result": {
+      "/ hero": {
+        "peak": 71.97,
+        "samples": 61,
+        "t": 2681,
+        "transform": "matrix(1, 0, -0.0874517, 1, 71.97, 0)",
+        "translate": "none",
+        "clip": "none"
+      },
+      "/ photo": {
+        "peak": 66.21,
+        "samples": 61,
+        "t": 2682,
+        "transform": "matrix(1.1399, 0, 0, 1.1399, 66.2112, 0)",
+        "translate": "none",
+        "clip": "none"
+      },
+      "/ choices": {
+        "peak": 100.86,
+        "samples": 68,
+        "t": 4875,
+        "transform": "matrix(1, 0, 0, 1, 100.86, 0)",
+        "translate": "none",
+        "clip": "inset(0px 36% 0px 0px)"
+      },
+      "/ steps": {
+        "peak": 39.3,
+        "samples": 52,
+        "t": 5444,
+        "transform": "matrix(1, 0, 0, 1, 0, 39.3047)",
+        "translate": "none",
+        "clip": "inset(0px 0px 66%)"
+      },
+      "/ mask": {
+        "peak": 0,
+        "samples": 56,
+        "t": 5909
+      },
+      "/fleet heading": {
+        "peak": 36,
+        "samples": 64,
+        "t": 8514,
+        "transform": "matrix(1, 0, -0.0524078, 1, 35.9996, 0)",
+        "translate": "none",
+        "clip": "none"
+      },
+      "/fleet fleet": {
+        "peak": 159.14,
+        "samples": 38,
+        "t": 8613,
+        "transform": "matrix(1, 0, 0, 1, 159.137, 0)",
+        "translate": "none",
+        "clip": "none"
+      },
+      "/book progress": {
+        "peak": 12,
+        "samples": 29,
+        "t": 11258,
+        "transform": "matrix(1, 0, 0, 1, -12, 0)",
+        "translate": "none",
+        "clip": "none"
+      },
+      "/book steps": {
+        "peak": 12,
+        "samples": 29,
+        "t": 11258,
+        "transform": "matrix(1, 0, 0, 1, -12, 0)",
+        "translate": "none",
+        "clip": "none"
+      },
+      "/book pan": {
+        "peak": 31.75,
+        "samples": 75,
+        "t": 11258,
+        "transform": "matrix(1.14, 0, 0, 1.14, -31.7539, 0)",
+        "translate": "none",
+        "clip": "none"
+      },
+      "/book#choose progress": {
+        "peak": 12,
+        "samples": 27,
+        "t": 12546,
+        "transform": "matrix(1, 0, 0, 1, -12, 0)",
+        "translate": "none",
+        "clip": "none"
+      },
+      "/book#choose choices": {
+        "peak": 28.37,
+        "samples": 30,
+        "t": 12591,
+        "transform": "matrix(1, 0, 0, 1, 28.3669, 0)",
+        "translate": "none",
+        "clip": "none"
+      },
+      "/book/review progress": {
+        "peak": 12,
+        "samples": 29,
+        "t": 13740,
+        "transform": "matrix(1, 0, 0, 1, -12, 0)",
+        "translate": "none",
+        "clip": "none"
+      },
+      "/book/review fleet": {
+        "peak": 46.08,
+        "samples": 30,
+        "t": 13752,
+        "transform": "matrix(1, 0, 0, 1, 46.08, 0)",
+        "translate": "none",
+        "clip": "none"
+      },
+      "/book/review heading": {
+        "peak": 1.7,
+        "samples": 4,
+        "t": 14711,
+        "transform": "matrix(1, 0, -0.00247663, 1, 1.7031, 0)",
+        "translate": "none",
+        "clip": "none"
+      },
+      "/contact heading": {
+        "peak": 35.99,
+        "samples": 74,
+        "t": 14795,
+        "transform": "matrix(1, 0, -0.052399, 1, 35.9944, 0)",
+        "translate": "none",
+        "clip": "none"
+      },
+      "/contact contact": {
+        "peak": 36,
+        "samples": 49,
+        "t": 14796,
+        "transform": "matrix(1, 0, 0, 1, 36, 0)",
+        "translate": "none",
+        "clip": "none"
+      },
+      "/services pan": {
+        "peak": 66.24,
+        "samples": 75,
+        "t": 16115,
+        "transform": "matrix(1.14, 0, 0, 1.14, -66.2398, 0)",
+        "translate": "none",
+        "clip": "none"
+      },
+      "/services heading": {
+        "peak": 36,
+        "samples": 74,
+        "t": 16129,
+        "transform": "matrix(1, 0, -0.0524025, 1, 35.9963, 0)",
+        "translate": "none",
+        "clip": "none"
+      },
+      "/about pan": {
+        "peak": 34.8,
+        "samples": 75,
+        "t": 17424,
+        "transform": "matrix(1.14, 0, 0, 1.14, -34.7977, 0)",
+        "translate": "none",
+        "clip": "none"
+      },
+      "/about heading": {
+        "peak": 36,
+        "samples": 74,
+        "t": 17435,
+        "transform": "matrix(1, 0, -0.0524078, 1, 36, 0)",
+        "translate": "none",
+        "clip": "none"
+      },
+      "/faq heading": {
+        "peak": 36,
+        "samples": 69,
+        "t": 18735,
+        "transform": "matrix(1, 0, -0.0524025, 1, 35.9963, 0)",
+        "translate": "none",
+        "clip": "none"
+      }
+    },
+    "errors": []
+  },
+  {
+    "stage": "production",
+    "width": 390,
+    "mode": "fresh",
+    "result": {
+      "/ hero": {
+        "peak": 35.99,
+        "samples": 75,
+        "t": 717,
+        "transform": "matrix(1, 0, -0.0874517, 1, 35.985, 0)",
+        "translate": "none",
+        "clip": "none"
+      },
+      "/ photo": {
+        "peak": 10.74,
+        "samples": 75,
+        "t": 717,
+        "transform": "matrix(1.1, 0, 0, 1.1, 10.7357, 0)",
+        "translate": "none",
+        "clip": "none"
+      }
+    }
+  },
+  {
+    "stage": "production",
+    "width": 390,
+    "mode": "cached",
+    "result": {
+      "/ hero": {
+        "peak": 35.99,
+        "samples": 72,
+        "t": 270,
+        "transform": "matrix(1, 0, -0.0874658, 1, 35.9904, 0)",
+        "translate": "none",
+        "clip": "none"
+      },
+      "/ photo": {
+        "peak": 10.74,
+        "samples": 72,
+        "t": 271,
+        "transform": "matrix(1.1, 0, 0, 1.1, 10.7371, 0)",
+        "translate": "none",
+        "clip": "none"
+      }
+    }
+  },
+  {
+    "stage": "production",
+    "width": 390,
+    "mode": "hard",
+    "result": {
+      "/ hero": {
+        "peak": 35.99,
+        "samples": 73,
+        "t": 290,
+        "transform": "matrix(1, 0, -0.0874728, 1, 35.9938, 0)",
+        "translate": "none",
+        "clip": "none"
+      },
+      "/ photo": {
+        "peak": 10.74,
+        "samples": 73,
+        "t": 290,
+        "transform": "matrix(1.1, 0, 0, 1.1, 10.7382, 0)",
+        "translate": "none",
+        "clip": "none"
+      }
+    }
+  },
+  {
+    "stage": "production",
+    "width": 390,
+    "mode": "slow",
+    "result": {
+      "/ hero": {
+        "peak": 36,
+        "samples": 61,
+        "t": 2825,
+        "transform": "matrix(1, 0, -0.0874834, 1, 35.9981, 0)",
+        "translate": "none",
+        "clip": "none"
+      },
+      "/ photo": {
+        "peak": 10.74,
+        "samples": 61,
+        "t": 2826,
+        "transform": "matrix(1.1, 0, 0, 1.1, 10.7393, 0)",
+        "translate": "none",
+        "clip": "none"
+      }
+    }
+  },
+  {
+    "stage": "production",
+    "width": 390,
+    "mode": "navigation",
+    "result": {
+      "/ hero": {
+        "peak": 36,
+        "samples": 61,
+        "t": 2825,
+        "transform": "matrix(1, 0, -0.0874834, 1, 35.9981, 0)",
+        "translate": "none",
+        "clip": "none"
+      },
+      "/ photo": {
+        "peak": 10.74,
+        "samples": 61,
+        "t": 2826,
+        "transform": "matrix(1.1, 0, 0, 1.1, 10.7393, 0)",
+        "translate": "none",
+        "clip": "none"
+      },
+      "/ choices": {
+        "peak": 47.52,
+        "samples": 54,
+        "t": 4781,
+        "transform": "matrix(1, 0, 0, 1, 47.52, 0)",
+        "translate": "none",
+        "clip": "inset(0px 36% 0px 0px)"
+      },
+      "/ steps": {
+        "peak": 19.87,
+        "samples": 49,
+        "t": 5215,
+        "transform": "matrix(1, 0, 0, 1, 0, 19.8663)",
+        "translate": "none",
+        "clip": "inset(0px 0px 62.7921%)"
+      },
+      "/ mask": {
+        "peak": 0,
+        "samples": 55,
+        "t": 5698
+      },
+      "/ menu": {
+        "peak": 36,
+        "samples": 25,
+        "t": 8364,
+        "transform": "none",
+        "translate": "36px",
+        "clip": "none"
+      },
+      "/fleet fleet": {
+        "peak": 75.18,
+        "samples": 86,
+        "t": 9048,
+        "transform": "matrix(1, 0, 0, 1, 75.18, 0)",
+        "translate": "none",
+        "clip": "none"
+      },
+      "/fleet heading": {
+        "peak": 12,
+        "samples": 74,
+        "t": 9048,
+        "transform": "matrix(1, 0, -0.0524025, 1, 11.9988, 0)",
+        "translate": "none",
+        "clip": "none"
+      },
+      "/fleet menu": {
+        "peak": 36,
+        "samples": 25,
+        "t": 11697,
+        "transform": "none",
+        "translate": "36px",
+        "clip": "none"
+      },
+      "/book progress": {
+        "peak": 12,
+        "samples": 29,
+        "t": 12321,
+        "transform": "matrix(1, 0, 0, 1, -12, 0)",
+        "translate": "none",
+        "clip": "none"
+      },
+      "/book steps": {
+        "peak": 12,
+        "samples": 29,
+        "t": 12321,
+        "transform": "matrix(1, 0, 0, 1, -12, 0)",
+        "translate": "none",
+        "clip": "none"
+      },
+      "/book#choose progress": {
+        "peak": 12,
+        "samples": 28,
+        "t": 13594,
+        "transform": "matrix(1, 0, 0, 1, -12, 0)",
+        "translate": "none",
+        "clip": "none"
+      },
+      "/book#choose choices": {
+        "peak": 13.37,
+        "samples": 29,
+        "t": 13614,
+        "transform": "matrix(1, 0, 0, 1, 13.365, 0)",
+        "translate": "none",
+        "clip": "none"
+      },
+      "/book/review progress": {
+        "peak": 12,
+        "samples": 29,
+        "t": 14648,
+        "transform": "matrix(1, 0, 0, 1, -12, 0)",
+        "translate": "none",
+        "clip": "none"
+      },
+      "/book/review fleet": {
+        "peak": 24.17,
+        "samples": 29,
+        "t": 14665,
+        "transform": "matrix(1, 0, 0, 1, 24.165, 0)",
+        "translate": "none",
+        "clip": "none"
+      },
+      "/book/review heading": {
+        "peak": 12,
+        "samples": 49,
+        "t": 15630,
+        "transform": "matrix(1, 0, -0.052399, 1, 11.9981, 0)",
+        "translate": "none",
+        "clip": "none"
+      },
+      "/book/review menu": {
+        "peak": 36,
+        "samples": 25,
+        "t": 15748,
+        "transform": "none",
+        "translate": "36px",
+        "clip": "none"
+      },
+      "/contact heading": {
+        "peak": 12,
+        "samples": 74,
+        "t": 16464,
+        "transform": "matrix(1, 0, -0.052399, 1, 11.9981, 0)",
+        "translate": "none",
+        "clip": "none"
+      },
+      "/contact contact": {
+        "peak": 12,
+        "samples": 49,
+        "t": 16464,
+        "transform": "matrix(1, 0, 0, 1, 12, 0)",
+        "translate": "none",
+        "clip": "none"
+      },
+      "/contact menu": {
+        "peak": 36,
+        "samples": 25,
+        "t": 17831,
+        "transform": "none",
+        "translate": "36px",
+        "clip": "none"
+      },
+      "/services pan": {
+        "peak": 10.74,
+        "samples": 75,
+        "t": 18451,
+        "transform": "matrix(1.08, 0, 0, 1.08, -10.74, 0)",
+        "translate": "none",
+        "clip": "none"
+      },
+      "/services heading": {
+        "peak": 12,
+        "samples": 74,
+        "t": 18469,
+        "transform": "matrix(1, 0, -0.052406, 1, 11.9995, 0)",
+        "translate": "none",
+        "clip": "none"
+      },
+      "/services menu": {
+        "peak": 36,
+        "samples": 25,
+        "t": 19780,
+        "transform": "none",
+        "translate": "36px",
+        "clip": "none"
+      },
+      "/about pan": {
+        "peak": 10.74,
+        "samples": 74,
+        "t": 20457,
+        "transform": "matrix(1.08, 0, 0, 1.08, -10.74, 0)",
+        "translate": "none",
+        "clip": "none"
+      },
+      "/about heading": {
+        "peak": 12,
+        "samples": 73,
+        "t": 20467,
+        "transform": "matrix(1, 0, -0.0523973, 1, 11.9975, 0)",
+        "translate": "none",
+        "clip": "none"
+      },
+      "/faq heading": {
+        "peak": 12,
+        "samples": 69,
+        "t": 21732,
+        "transform": "matrix(1, 0, -0.052399, 1, 11.9981, 0)",
+        "translate": "none",
+        "clip": "none"
+      }
+    },
+    "errors": []
+  }
+]

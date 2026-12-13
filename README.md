@@ -1,6 +1,6 @@
 # Hailway
 
-Hailway is a working name for a single-operator London airport-transfer application. Enter a sample journey in London time, compare illustrative one-way fares and select a vehicle that fits your group and luggage. Editing the journey clears the comparison. The demo collects no passenger details and makes no reservations or payments.
+Hailway is a working name for a single-operator Islamabad airport-transfer application. Enter a sample journey in Pakistan time, compare illustrative one-way fares and select a vehicle that fits your group and luggage. Editing the journey clears the comparison. The demo collects no passenger details and makes no reservations or payments.
 
 ## Local development
 
@@ -10,7 +10,7 @@ Use pnpm 12.8.1 as pinned in `package.json`. The foundation was verified with No
 - `pnpm dev` starts the local development server.
 - `pnpm lint`, `pnpm typecheck` and `pnpm format:check` verify code quality. Typechecking generates route declarations first, even before the first dev session.
 - `pnpm format` formats code and configuration. Root planning documents, fixtures and design references are excluded.
-- `pnpm test` runs colocated Vitest tests under `src/`. Use `pnpm test:watch` during development. The suite checks journey validation, London clock changes, fixture integrity, fares, capacity and contrast.
+- `pnpm test` runs colocated Vitest tests under `src/`. Use `pnpm test:watch` during development. The suite checks journey validation, Pakistan midnight and calendar rollover, fixture integrity, fares, capacity and contrast.
 - After `pnpm build`, run `pnpm test:e2e` to exercise the demo with Playwright and an existing Google Chrome installation. Playwright starts and stops the production server on `127.0.0.1:35608`. Rebuild after changing application code.
 - `pnpm tokens` regenerates the CSS theme after a change to `data/tokens.json`. Use `pnpm tokens:check` to check consistency. See the [visual specimen](references/design-system/).
 - `pnpm build` creates a production build. Use `pnpm start` to serve it locally.
@@ -42,7 +42,7 @@ The most consequential default is **operator confirmation first, with payment tr
 
 ## Before real operation
 
-The prospect is reviewing a homepage sample. Agree production scope and ownership separately before treating later milestones as commissioned work.
+The prospect is reviewing a multi-page demonstration. Agree production scope and ownership separately before treating later milestones as commissioned work.
 
 The owner must provide approved identity/contact details, service territory, directional tariffs and inclusions, real fleet/driver capacity, staffing and availability rules, payment/confirmation policy, cancellation/waiting/refund rules, merchant credentials through a secure setup process and a responsible operator. These are recorded as decisions rather than invented values. Demonstration work can proceed now with the supplied fixtures.
 
@@ -52,12 +52,18 @@ See [validation.md](validation.md) for acceptance and release checks. The resear
 
 ## M1 private demonstration
 
-Read the [audit, screenshots and walkthrough](references/homepage-review/011/README.md) before presenting. For a local presentation use Node.js 24, `pnpm install --frozen-lockfile`, `pnpm build`, then `pnpm start --hostname 127.0.0.1`. Open `http://127.0.0.1:3000`. The demo requires JavaScript for comparison. The journey stays in the tab.
+Use the [final Islamabad screens, walkthroughs and demo sequence](references/homepage-review/016/islamabad/README.md) and the [proposed Islamabad checkpoint](references/homepage-review/016/islamabad/release.md). The earlier review in the parent directory is historical.
+
+Start at `/` for a quick comparison or use `/book` to enter a journey and choose a vehicle. Either selection can continue to `/book/review`. Try editing the journey, changing vehicles and completing the demo. If pickup time passes during review, completion clears the selection and keeps the draft for editing. Refreshing clears the in-memory journey. A direct review visit offers a way to start again.
+
+Visit `/fleet` for vehicle capacity, `/services` for proposed journeys and `/about` for the service concept. `/contact` and `/faq` use native disclosures. [Regional settings](src/lib/demo.ts) specify English (Pakistan), PKR and Asia/Karachi. The sample routes run from Islamabad International Airport to Blue Area and F-7 Markaz. Email is illustrative. Activating Demo WhatsApp opens the developer’s chat on an external service with a fixed greeting. No trip data is included. The user decides whether to send.
+
+All eight routes are statically generated and inherit noindex and nofollow. These directives do not restrict access. For a local presentation use Node.js 24, `pnpm install --frozen-lockfile`, `pnpm build`, then `pnpm start --hostname 127.0.0.1`. Open `http://127.0.0.1:3000`. The demo requires JavaScript for comparison. The journey stays in the tab.
 
 ### Protected Vercel preview after approval
 
-1. Obtain explicit approval for the source handoff, account, project, plan, reviewers and demonstration assets. Use an authorised team project that permits this commercial preview. Do not connect an auto-deploying production branch. Use a reviewed clean source copy including the currently untracked application files, local fonts, licence, public assets, data, scripts, tests and lockfile. Exclude internal notes, references, local environment files, caches and test outputs from the upload.
+1. Obtain explicit approval for the source handoff, account, project, plan, reviewers and demonstration assets. Use an authorised existing team project with prior deployment history that permits this commercial preview. Review the [Vercel CLI deployment guide](https://vercel.com/docs/cli/deploying-from-cli) and confirm the target before uploading. Stop if the project has never deployed or its status is unclear. Do not create a project or use a temporary deployment. Do not connect an auto-deploying production branch. Use a clean export of the newly approved Islamabad commit, including all public images and regional configuration. The original M1 tag predates the additional routes. Keep internal notes, references, environment files, caches and test outputs out of the upload.
 2. Configure the project before uploading. Select Next.js, the repository root, [Node 24.x](https://vercel.com/docs/functions/runtimes/node-js/node-js-versions) and the default output directory. Use [Corepack](https://vercel.com/docs/builds/configure-a-build) with the Preview build setting `ENABLE_EXPERIMENTAL_COREPACK=1` if needed for the pinned pnpm version. Check for pnpm 12.8.1 in the build log. Use `pnpm install --frozen-lockfile` and `pnpm build`. No runtime variables, credentials, analytics or database are required.
 3. Enable [Vercel Authentication](https://vercel.com/docs/deployment-protection/methods-to-protect-deployments/vercel-authentication) with at least [Standard Protection](https://vercel.com/docs/deployment-protection) on the preview. Confirm that the project allows only the agreed audience and that no public bypass link is active. Standard Protection excludes production domains. Stop if private access cannot be enforced.
-4. After authorisation, from that copy use the approved Vercel CLI account and run `vercel link --scope <team> --project <existing-project>`, check the linked project, then [`vercel deploy --target=preview --scope <team>`](https://vercel.com/docs/cli/deploy). Never promote this build to production. Do not share the URL until the following checks pass.
-5. Check the preview URL, a JS chunk and an image in a signed-out session and confirm that the app and assets cannot be retrieved. Check the intended account can enter. Verify noindex and nofollow, both image crops, fonts, no console errors, keyboard interaction, journey comparison, editing, disclosures and no journey submission in the network panel. Recheck Safari and mobile devices using the audit checklist. Remove reviewer access after the review under the agreed retention policy. If verification fails, withhold the URL and revert to the last approved protected preview.
+4. After authorisation, from that copy use the approved Vercel CLI account and run `vercel link --scope <team> --project <existing-project>`, check the linked project, then [`vercel deploy --environment=preview --scope <team>`](https://vercel.com/docs/cli/deploy). Never promote this build to production. Do not share the URL until the following checks pass.
+5. Check the preview URL, a JS chunk and an image in a signed-out session and confirm that the app and assets cannot be retrieved. Run the [hosted acceptance and device checks](references/homepage-review/016/islamabad/release.md#hosted-acceptance) with an authorised reviewer. Once approved for sharing, use an [individual preview invitation](https://vercel.com/docs/deployments/sharing-deployments) for the agreed prospect. They need to sign in to Vercel. Do not use an anyone-with-the-link bypass. Remove reviewer access after the review under the agreed retention policy. If verification fails, withhold the URL and revert to the last approved protected preview.

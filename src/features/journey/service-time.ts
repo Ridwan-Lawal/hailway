@@ -1,7 +1,9 @@
+import { demo } from "@/lib/demo";
 import type { Temporal as TemporalAPI } from "@js-temporal/polyfill";
-import { initialJourney, timeZone } from "../../../data/demo-fares.json";
+import { initialJourney } from "../../../data/demo-fares.json";
 
-// Keep the same London rules on native Temporal and older browsers.
+// Keep the same service zone rules on native Temporal and older browsers.
+const { timeZone, timeLabel } = demo;
 const Temporal =
   (globalThis as { Temporal?: typeof TemporalAPI }).Temporal ??
   (await import("@js-temporal/polyfill")).Temporal;
@@ -10,7 +12,7 @@ export function defaultPickupDate(now: number) {
   return Temporal.Instant.fromEpochMilliseconds(now)
     .toZonedDateTimeISO(timeZone)
     .toPlainDate()
-    .add({ days: initialJourney.pickupDateOffsetLondonCalendarDays })
+    .add({ days: initialJourney.pickupDateOffsetCalendarDays })
     .toString();
 }
 
@@ -40,14 +42,13 @@ export function resolvePickup(
 
   if (!earlier.toPlainDateTime().equals(local)) {
     return {
-      error:
-        "This time is skipped when London’s clocks go forward. Choose another time.",
+      error: "The clocks move forward and skip this time. Choose another time.",
     } as const;
   }
   if (!earlier.equals(later)) {
     return {
       error:
-        "This time occurs twice when London’s clocks go back. Choose another time.",
+        "This time occurs twice when the clocks go back. Choose another time.",
     } as const;
   }
   if (earlier.epochMilliseconds <= now) {
@@ -55,8 +56,10 @@ export function resolvePickup(
       .toZonedDateTimeISO(timeZone)
       .toPlainDate();
     return date.equals(today)
-      ? ({ error: "Choose a later pickup time in London." } as const)
-      : ({ dateError: "Choose today or a later date in London." } as const);
+      ? ({ error: `Choose a later pickup time (${timeLabel}).` } as const)
+      : ({
+          dateError: `Choose today or a later date (${timeLabel}).`,
+        } as const);
   }
 
   return {

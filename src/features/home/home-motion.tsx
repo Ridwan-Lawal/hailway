@@ -1,156 +1,186 @@
 "use client";
 
 import { useRef, type ReactNode } from "react";
-import { useGSAP } from "@gsap/react";
-import { gsap } from "gsap";
-import { CustomEase } from "gsap/CustomEase";
-import { breakpoint, motion } from "../../../data/tokens.json";
-
-const { durationMs, travelPx } = motion;
-const entrance = durationMs.entrance / 1000;
-const cinematic = durationMs.cinematic / 1000;
-const stagger = durationMs.stagger / 1000;
-
-function registerMotion() {
-  gsap.registerPlugin(useGSAP, CustomEase);
-  CustomEase.create(
-    "hailwayEnter",
-    motion.ease.entrance.slice("cubic-bezier(".length, -1),
-  );
-  CustomEase.create(
-    "hailwayStandard",
-    motion.ease.standard.slice("cubic-bezier(".length, -1),
-  );
-}
-
-function sequence() {
-  return gsap.timeline({
-    defaults: { duration: entrance, ease: "hailwayEnter" },
-  });
-}
-
+import {
+  gsap,
+  useGSAP,
+  cinematic,
+  entrance,
+  settle,
+  beat,
+  travelPx,
+  breakpoint,
+  sequence,
+  registerMotion,
+} from "@/components/motion/gsap";
 function opening(root: HTMLElement, small: boolean) {
   const find = gsap.utils.selector(root);
   const lines = find("#hero-title > span") as HTMLElement[];
-  // The last two words can share a line. Read all positions before writing.
+  // Words sharing a visual line must travel together.
   const offsets = lines.map((line) => line.offsetTop);
   const rows = [...new Set(offsets)];
+  // Paint timing can arrive after the visitor has seen the server HTML.
+  // Always start from the readable layout, with a fresh timeline.
   const tl = sequence();
-  tl.fromTo(
-    find("header nav"),
-    { opacity: 0.82 },
-    { opacity: 1, duration: durationMs.standard / 1000, clearProps: "opacity" },
-    0,
-  );
+  const photo = find("picture img");
+  const crop = { scale: small ? 1.1 : 1.14, xPercent: small ? 3 : 5 };
+  const travel = small ? travelPx.entrance : travelPx.entrance * 2;
+  // Leave room for punctuation and enlarged type. Limit travel to the
+  // space remaining to the right of the last word on each visual line.
+  const room = new Map<number, number>();
+  const edge = root.querySelector("#hero-title")!.getBoundingClientRect().right;
+  const range = document.createRange();
   lines.forEach((line, i) => {
-    tl.fromTo(
-      line,
-      {
-        y: small ? travelPx.detail : travelPx.entrance,
-        clipPath: "inset(-20% -10% 58% -10%)",
-      },
-      {
-        y: 0,
-        clipPath: "inset(-20% -10% -20% -10%)",
-        clearProps: "transform,clipPath",
-      },
-      rows.indexOf(offsets[i]) * stagger,
+    range.selectNodeContents(line);
+    const gap = edge - range.getBoundingClientRect().right;
+    room.set(
+      offsets[i],
+      Math.min(room.get(offsets[i]) ?? travel * 3, Math.max(0, gap * 0.65)),
     );
   });
-  tl.fromTo(
+
+  lines.forEach((line, i) => {
+    const start = rows.indexOf(offsets[i]) * beat;
+    tl.to(
+      line,
+      {
+        x: room.get(offsets[i]),
+        skewX: -5,
+        duration: entrance,
+        ease: "sine.inOut",
+      },
+      start,
+    ).to(
+      line,
+      {
+        x: 0,
+        skewX: 0,
+        duration: cinematic,
+        ease: "hailwayStandard",
+        clearProps: "transform",
+      },
+      start + entrance,
+    );
+  });
+  tl.from(
     find("#hero-title + p"),
-    { x: -travelPx.detail, opacity: 0.74 },
-    { x: 0, opacity: 1, clearProps: "transform,opacity" },
-    stagger * 2,
-  );
-  tl.fromTo(
-    find("picture"),
-    { clipPath: small ? "inset(0 22% 0 0)" : "inset(0 42% 0 0)" },
-    { clipPath: "inset(0 0% 0 0)", clearProps: "clipPath" },
-    0,
-  );
-  tl.fromTo(
-    find("picture img"),
-    { scale: small ? 1.02 : 1.05, xPercent: small ? -0.8 : -2 },
     {
-      scale: 1,
+      x: -travel,
+      opacity: 0.9,
+      duration: cinematic,
+      ease: "hailwayStandard",
+      clearProps: "transform,opacity",
+    },
+    beat * 2,
+  );
+
+  tl.to(
+    photo,
+    {
+      ...crop,
+      duration: entrance,
+      ease: "sine.inOut",
+    },
+    0,
+  ).to(
+    photo,
+    {
       xPercent: 0,
+      scale: 1,
       duration: cinematic,
       ease: "hailwayStandard",
       clearProps: "transform",
     },
-    0,
+    entrance,
   );
-  return tl;
 }
 
-function fleet(section: Element, small: boolean) {
-  const find = gsap.utils.selector(section);
-  const travel = small ? travelPx.detail : travelPx.entrance;
-  sequence()
+function vehicle(image: Element) {
+  return sequence()
     .fromTo(
-      find(".comparison-row img"),
-      { x: travel, clipPath: "inset(0 35% 0 0)" },
+      image,
+      { xPercent: 32, clipPath: "inset(0 36% 0 0)" },
       {
-        x: 0,
+        xPercent: 0,
         clipPath: "inset(0 0% 0 0)",
-        stagger,
+        duration: cinematic + beat,
+        ease: "hailwayStandard",
         clearProps: "transform,clipPath",
       },
       0,
     )
-    .fromTo(
-      find(".comparison-row h3"),
-      { x: travelPx.detail },
-      { x: 0, stagger, clearProps: "transform" },
-      stagger,
+    .from(
+      image.parentElement!.querySelector("h3"),
+      {
+        x: travelPx.entrance,
+        duration: cinematic,
+        clearProps: "transform",
+      },
+      beat,
     );
 }
 
-function steps(section: Element) {
-  const find = gsap.utils.selector(section);
-  sequence()
+function step(item: Element, small: boolean) {
+  const find = gsap.utils.selector(item);
+  return sequence()
     .fromTo(
-      find("li > span"),
-      { x: travelPx.entrance, opacity: 0.78 },
-      { x: 0, opacity: 1, stagger, clearProps: "transform,opacity" },
+      find("span"),
+      { yPercent: 65, clipPath: "inset(0 0 66% 0)" },
+      {
+        yPercent: 0,
+        clipPath: "inset(0 0 0% 0)",
+        duration: cinematic,
+        ease: "hailwayStandard",
+        clearProps: "transform,clipPath",
+      },
       0,
     )
-    .fromTo(
-      find("li h3"),
-      { x: -travelPx.detail },
-      { x: 0, stagger, clearProps: "transform" },
-      stagger,
-    )
-    .fromTo(
-      find("li p"),
-      { opacity: 0.8 },
-      { opacity: 1, stagger, clearProps: "opacity" },
-      stagger * 2,
+    .from(
+      find("h3, p"),
+      {
+        x: small ? travelPx.entrance : travelPx.entrance * 2,
+        stagger: beat,
+        duration: cinematic,
+        ease: "hailwayStandard",
+        clearProps: "transform",
+      },
+      beat,
     );
 }
 
-function arrivals(section: Element, small: boolean) {
-  const find = gsap.utils.selector(section);
-  const tl = sequence();
-  tl.fromTo(
-    find("img"),
-    { clipPath: "inset(0 0 0 78%)", scale: small ? 1.015 : 1.045 },
-    {
-      clipPath: "inset(0 0 0 0%)",
-      scale: 1,
-      duration: cinematic,
-      ease: "hailwayStandard",
-      clearProps: "transform,clipPath",
-    },
-    0,
-  );
-  tl.fromTo(
-    find("#service-title > span"),
-    { x: small ? travelPx.detail : travelPx.entrance },
-    { x: 0, stagger, clearProps: "transform" },
-    0,
-  );
+function arrivals(image: Element, small: boolean) {
+  return sequence()
+    .fromTo(
+      image,
+      { clipPath: "inset(0 0 0 90%)" },
+      {
+        clipPath: "inset(0 0 0 0%)",
+        duration: settle,
+        ease: "sine.inOut",
+        clearProps: "clipPath",
+      },
+      0,
+    )
+    .from(
+      image,
+      {
+        scale: small ? 1.1 : 1.16,
+        duration: cinematic * 2,
+        ease: "hailwayStandard",
+        clearProps: "transform",
+      },
+      0,
+    );
+}
+
+function serviceTitle(title: Element, small: boolean) {
+  return sequence().from(title.children, {
+    x: -travelPx.entrance * (small ? 1 : 3),
+    duration: cinematic,
+    stagger: beat,
+    ease: "hailwayStandard",
+    clearProps: "transform",
+  });
 }
 
 function observeSections(root: HTMLElement, media: gsap.MatchMedia) {
@@ -167,48 +197,47 @@ function observeSections(root: HTMLElement, media: gsap.MatchMedia) {
       first = false;
       if (!context.conditions?.motion) return;
       const small = !!context.conditions.small;
-      if (initial && !location.hash && !scrollY) {
-        // Join an opening already in progress instead of masking painted text again.
-        const paint = performance.getEntriesByName("first-contentful-paint")[0];
-        const elapsed = paint
-          ? Math.max(0, performance.now() - paint.startTime)
-          : 0;
-        if (elapsed < durationMs.entrance)
-          opening(root, small).time(elapsed / 1000);
+      if (initial && (!location.hash || location.hash === "#top") && !scrollY) {
+        opening(root, small);
       }
-      // Each section only needs its first intersection. The browser tracks
-      // reflow from comparisons, validation and disclosures automatically.
-      const reveals = new Map<Element, () => void>();
-      function introduce(
-        selector: string,
-        target: string,
-        play: (section: Element, small: boolean) => void,
-      ) {
-        const section = root.querySelector(selector)!;
-        if (introduced.has(section)) return;
-        reveals.set(section.querySelector(target)!, () => {
-          introduced.add(section);
-          if (
-            section.contains(document.activeElement) ||
-            section.getBoundingClientRect().top < 0
-          )
-            return;
-          context.add(() => play(section, small));
+      // Trigger each subject as it enters. Only stagger siblings that arrive
+      // together (e.g. a jump to the comparison), never an entire offscreen list.
+      type Reveal = (target: Element, small: boolean) => gsap.core.Timeline;
+      const reveals = new Map<Element, Reveal>();
+      function watch(selector: string, play: Reveal) {
+        root.querySelectorAll(selector).forEach((target) => {
+          if (!introduced.has(target)) reveals.set(target, play);
         });
       }
-      introduce('[aria-labelledby="vehicles"]', ".comparison-row", fleet);
-      introduce('[aria-labelledby="how-it-works"]', "li", steps);
-      introduce('[aria-labelledby="service-title"]', "img", arrivals);
+      watch(".comparison-row img", vehicle);
+      watch('[aria-labelledby="how-it-works"] li', step);
+      watch("#service-title", serviceTitle);
+      watch('[aria-labelledby="service-title"] img', arrivals);
+      // The full-bleed arrivals image starts at its very edge. The fleet
+      // assets have padding above the car, so wait for the roof to enter.
+      const threshold = 0.15;
       const observer = new IntersectionObserver(
         (entries) => {
-          for (const { target, isIntersecting } of entries) {
-            if (!isIntersecting) continue;
+          const delays = new Map<Reveal, number>();
+          for (const { target, isIntersecting, intersectionRatio } of entries) {
+            const play = reveals.get(target);
+            if (
+              !play ||
+              !isIntersecting ||
+              (play !== arrivals && intersectionRatio < threshold)
+            )
+              continue;
             observer.unobserve(target);
-            reveals.get(target)?.();
             reveals.delete(target);
+            introduced.add(target);
+            const delay = delays.get(play) ?? 0;
+            delays.set(play, delay + beat);
+            context.add(() => {
+              play(target, small).delay(delay);
+            });
           }
         },
-        { threshold: 0.1 },
+        { threshold: [0, threshold] },
       );
       reveals.forEach((_, target) => observer.observe(target));
       return () => {
@@ -237,5 +266,9 @@ export function HomeMotion({ children }: { children: ReactNode }) {
     },
     { scope },
   );
-  return <div ref={scope}>{children}</div>;
+  return (
+    <div ref={scope} className="overflow-x-clip">
+      {children}
+    </div>
+  );
 }

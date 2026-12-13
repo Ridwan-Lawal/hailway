@@ -1,6 +1,6 @@
 # Hailway — design specification
 
-**Revision 4 · 13 December 2026 · Homepage motion**
+**Revision 5 · 13 December 2026 · Customer demonstration**
 
 Hailway is a working name. The public site combines Direction B’s editorial layout with Direction A’s cinematic photography and clear controls. Keep the journey entry prominent. Transactional screens prioritise accurate information and predictable actions. See the [rendered specimen](references/design-system/) for type, contrast and control examples.
 
@@ -77,7 +77,7 @@ Use `type-*` utilities independently of heading level. Sizes below assume a 16 p
 | label, caption | 14, 13 | Persistent labels and supplementary notes |
 | price | 28–52 | Whole-car total with tabular figures |
 
-Use UK spelling and sentence case. Keep input values at least 16 px. Use tabular figures for prices, dates, counts and times. Avoid clipped headings, fixed line counts and forced line breaks at enlarged text sizes.
+Use English (Pakistan) and sentence case. Keep input values at least 16 px. Use tabular figures for prices, dates, counts and times. Avoid clipped headings, fixed line counts and forced line breaks at enlarged text sizes.
 
 ### Layout and controls
 
@@ -104,25 +104,25 @@ Use original or cleared standalone images with recorded provenance. Study imager
 
 ## 4. Homepage preview
 
-Use the compact slanted H and outlined Hailway wordmark. Set “London airport transfers.” in Space Grotesk with a vermilion full stop. Omit the decorative aeroplane from the studies. Keep expressive type and asymmetry in the editorial areas. Give journey controls persistent labels, aligned fields and a predictable reading order.
+Use the compact slanted H and outlined Hailway wordmark. Set “Islamabad airport transfers.” in Space Grotesk with a vermilion full stop. Omit the decorative aeroplane from the studies. Keep expressive type and asymmetry in the editorial areas. Give journey controls persistent labels, aligned fields and a predictable reading order.
 
-The eventual demo pairs a compact header with a short editorial headline, cinematic photography and early journey entry. Keep “Compare fares” prominent. Allow a shorter crop or place the first input before the image on phones. Avoid fixed hero heights, forced overlap or scroll locking. Follow with the vehicle comparison, a short service explanation, contact alternatives and footer.
+The demo pairs a compact header with a short editorial headline, cinematic photography and early journey entry. Keep “Compare fares” prominent. Allow a shorter crop or place the first input before the image on phones. Avoid fixed hero heights, forced overlap or scroll locking. Follow with the vehicle comparison, a short service explanation, contact alternatives and footer.
 
-The journey panel is labelled “Sample journey”, with “One way · London time” nearby. Use the controlled fixtures in `data/demo-fares.json`. Start with the documented example route, an editable future date, two passengers and two bags. A shortcut switches to the second example route without changing unrelated fields.
+Use “Plan your journey” with “Demo · Pakistan time” at home and “Trip details” with “One way · Pakistan time” in the dedicated flow. Use the controlled fixtures in `data/demo-fares.json`. Start with the documented example route, an editable future date, two passengers and two bags. A shortcut switches to the second example route without changing unrelated fields.
 
 Use visible labels: Pickup, Drop-off, Pickup date, Pickup time, Passengers and Bags. Submitting reveals prices in the existing vehicle section. Retain vehicle order and image position, then add the journey summary, whole-car totals and eligibility explanations. Choosing an eligible class shows a selection summary ending:
 
 > Sample selection only. No ride has been booked.
 
-Changing any journey field immediately clears previous prices and selection. Missing routes, excessive party size and malformed fixture data have distinct recovery messages. Contact choices explain their intended action locally until genuine operator contact details are supplied. The preview collects no passenger details and makes no payment or reservation.
+Changing any journey field immediately clears previous prices and selection. Missing routes, excessive party size and malformed fixture data have distinct recovery messages. Label the developer link Demo WhatsApp and the illustrative address Example email. Keep floating shortcuts off the journey, comparison and review screens. The preview collects no passenger details and makes no payment or reservation.
 
 ## 5. Production passenger experience
 
 ### S02 — Fare comparison
 
-Format journey summaries explicitly for Britain, for example “19 Dec 2026, 10:30 London time”. Use `en-GB`, a 24-hour clock and Europe/London for instants. Preserve the browser’s native date and time input locale, keyboard and assistive technology behaviour. Apply these rules in the journey and comparison tasks.
+Format journey summaries explicitly for Pakistan, for example “19 Dec 2026, 10:30 Pakistan time”. Use `en-PK`, a 24-hour clock and Asia/Karachi for instants. Preserve the browser’s native date and time input locale, keyboard and assistive technology behaviour. Apply these rules in the journey and comparison tasks.
 
-Keep the trip summary above the options, with Edit journey beside it. Include date, explicit London pickup time, direction, passengers and bags. On mobile, display the summary in a short block; avoid a fixed panel that consumes the viewport.
+Keep the trip summary above the options, with Edit journey beside it. Include date, explicit Pakistan pickup time, direction, passengers and bags. On mobile, display the summary in a short block; avoid a fixed panel that consumes the viewport.
 
 Each option contains class, vehicle image, passenger limit, luggage limit, total, approved inclusions and a unique “Choose [class]” action. If a class cannot fit the party, retain a readable explanation such as “Fits up to 2 standard suitcases”. Do not imply that capacity fit establishes schedule availability.
 
@@ -204,7 +204,7 @@ Requests opens on items awaiting a decision. Each row shows requested pickup, ro
 
 Add an Enquiries filter/tab in the same workspace. An enquiry detail reuses the journey layout, with a manager-only “Send fixed quote” form for vehicle, total, inclusions, policy and expiry. Show draft, offered, accepted, declined and expired enquiry/offer states separately from booking states. An accepted offer links to the resulting `REQUESTED` booking.
 
-The day schedule shows confirmed work in London time, with vehicle and driver reservations, service duration and buffers. A list is the primary view; a timeline is optional later. Separate request volume from committed work. Empty-state copy explains whether filters hide results or no work exists.
+The day schedule shows confirmed work in Pakistan time, with vehicle and driver reservations, service duration and buffers. A list is the primary view; a timeline is optional later. Separate request volume from committed work. Empty-state copy explains whether filters hide results or no work exists.
 
 On phones, each row becomes a labelled card with time, direction and status first. Filters collapse behind a clearly labelled control. Search accepts references and approved operational fields. Preserve filter and scroll position after returning from detail.
 
@@ -234,15 +234,24 @@ Controls are at least 48 px high. Focus uses a visible offset ring. Selected veh
 
 Keep focus on the current input during edits. On successful submission, move focus to the new result heading when navigation or a substantial view change requires it. Restore focus after dialogs close. Loading indicators describe the action; reserve their space to avoid moving controls.
 
+## Public pages and booking
+
+Use the compact wordmark, active destination, a single Book a transfer action and a carbon footer across the site. Below 60rem use a native modal menu with large staggered links, a close control and a labelled developer contact. Only an open modal locks background scrolling.
+
+Give the fleet room for alternating studio views of the yellow roof-sign taxi, dark executive sedan and larger white passenger van. Keep the terminal photographs for the homepage and use the passenger pickup scene for About. Services pairs photography with indexed sections. Contact and FAQ favour readable disclosure rows. Show the developer’s number with clear demo labelling. The airport approach follows a yellow taxi moving right. The dusk executive scene, luggage assistance and family boarding photographs are illustrative.
+
+The booking flow trades the large marketing compositions for three steps, paired controls, aligned totals and an editable review. Keep focus on the current step. Animate the current step marker and vehicle imagery independently of input and price changes. Internal pages lead with directional type, a settling photograph where present, then one-shot vehicle or row movement on entry. Keep each subject visible at rest and when motion is reduced.
+
 ## 8. Homepage motion
 
-The [review frames](references/homepage-review/010/) show the two opposing photographic reveals. Keep scrolling native. The form, focus rings, validation and fares remain independent of playback.
+See the [real-time review](references/homepage-review/014/README.md). Keep scrolling native. Focus rings, the form, validation and fares remain independent of playback.
 
-- **Opening.** The navigation settles over 220 ms. Each visual line rises through a partial mask over 480 ms, staggered by 48 ms. Words sharing a line move together. The supporting line follows by 6 px. The approach photograph opens towards the right and settles over 760 ms. Reduce the crop, scale and travel on phones. Join the sequence at the elapsed time since first contentful paint and skip it on late hydration, deep links or restored scroll.
-- **Fleet and steps.** Introduce each section once on scroll. The grille leads the vehicle reveal, followed by the class name. Keep capacities stationary. Let the step numbers and their headings approach from opposite directions while the explanatory text gains contrast. Direct comparisons take focus immediately.
-- **Arrivals.** The second photograph opens from the right against carbon over 760 ms. The two lines settle separately. Use the standard curve for photographic settling and entrance easing for type. Leave the footer still.
-- **Controls.** Use 140 ms interaction feedback for arrows, check marks, underlines and disclosure indicators. The native disclosure opens immediately. Only the supporting journey details move 6 px over 220 ms with standard easing. Selection outlines, amounts and status messages update on the same render. Editing removes the previous results and any associated motion.
-- **Reduced motion.** CSS zeros durations, stagger and travel. Switching preferences reverts active GSAP work to the visible layout. Enabling motion again leaves previously introduced sections in place.
+- **Opening.** Move the logo and bring the navigation to full contrast without moving its hit targets. Let each line lean into the direction of travel and return to rest. Pan with the car and ease the crop back to full width. Keep the photograph visible throughout, including on cached reloads. Use 96 ms between visual lines, with words sharing a line moving together. The photo settles over 1,240 ms. Reduce travel and scale on phones.
+- **Fleet.** Bring each car in from the right over 856 ms as its roof enters the viewport. Carry its name with it over a shorter distance. Keep capacities, fares and choices stationary. Compare and select immediately.
+- **Steps.** Lift each number through its own mask. Its heading and explanation follow from the side, 96 ms apart. Keep the section heading still.
+- **Arrivals.** Open the photograph from the opposite edge against carbon over 1,240 ms. Let the crop settle over 1,520 ms. Start the two title lines when they enter view, independently of the photo on narrow screens. Leave the footer still.
+- **Controls.** Arrows, underlines and the pressed primary action respond over 140 ms. The native disclosure opens immediately as its indicator rotates. The check mark and supporting comparison details settle over 220 ms. Selection outlines, amounts and status messages update on the same render. Editing removes old results and their motion.
+- **Reduced motion.** CSS zeros durations, stagger and travel. Switching preferences reverts active GSAP work to the visible layout. Enabling motion again leaves previously introduced subjects in place.
 
 ## 9. Design tooling and review
 

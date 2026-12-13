@@ -1,0 +1,228 @@
+[
+  {
+    "mode": "desktop",
+    "v": "13.4.1",
+    "config": {
+      "rttMs": 40,
+      "throughputKbps": 10240,
+      "requestLatencyMs": 0,
+      "downloadThroughputKbps": 0,
+      "uploadThroughputKbps": 0,
+      "cpuSlowdownMultiplier": 1
+    },
+    "scores": {
+      "performance": 100,
+      "accessibility": 100,
+      "best-practices": 100,
+      "seo": 63
+    },
+    "metrics": {
+      "largest-contentful-paint": 787.9647,
+      "first-contentful-paint": 239.3098,
+      "total-blocking-time": 20,
+      "cumulative-layout-shift": 0,
+      "speed-index": 451.8481807596629
+    },
+    "fail": [
+      "unused-javascript",
+      "is-crawlable",
+      "bf-cache",
+      "forced-reflow-insight",
+      "image-delivery-insight",
+      "legacy-javascript-insight",
+      "network-dependency-tree-insight",
+      "render-blocking-insight"
+    ],
+    "warnings": []
+  },
+  {
+    "mode": "mobile",
+    "v": "13.4.1",
+    "config": {
+      "rttMs": 150,
+      "throughputKbps": 1638.4,
+      "requestLatencyMs": 562.5,
+      "downloadThroughputKbps": 1474.5600000000002,
+      "uploadThroughputKbps": 675,
+      "cpuSlowdownMultiplier": 4
+    },
+    "scores": {
+      "performance": 74,
+      "accessibility": 100,
+      "best-practices": 100,
+      "seo": 63
+    },
+    "metrics": {
+      "largest-contentful-paint": 3685.7752,
+      "first-contentful-paint": 805.1938,
+      "total-blocking-time": 617,
+      "cumulative-layout-shift": 0,
+      "speed-index": 1508.54812238483
+    },
+    "fail": [
+      "largest-contentful-paint",
+      "total-blocking-time",
+      "max-potential-fid",
+      "interactive",
+      "mainthread-work-breakdown",
+      "bootup-time",
+      "unused-javascript",
+      "is-crawlable",
+      "bf-cache",
+      "forced-reflow-insight",
+      "image-delivery-insight",
+      "legacy-javascript-insight",
+      "network-dependency-tree-insight",
+      "render-blocking-insight"
+    ],
+    "warnings": []
+  },
+  {
+    "mode": "desktop",
+    "v": "13.4.1",
+    "config": {
+      "rttMs": 40,
+      "throughputKbps": 10240,
+      "requestLatencyMs": 0,
+      "downloadThroughputKbps": 0,
+      "uploadThroughputKbps": 0,
+      "cpuSlowdownMultiplier": 1
+    },
+    "scores": {
+      "performance": 100,
+      "accessibility": 100,
+      "best-practices": 100,
+      "seo": 63
+    },
+    "metrics": {
+      "largest-contentful-paint": 779.90235,
+      "first-contentful-paint": 238.93489999999997,
+      "total-blocking-time": 26,
+      "cumulative-layout-shift": 0,
+      "speed-index": 495.83188026663936
+    },
+    "fail": [
+      "unused-javascript",
+      "is-crawlable",
+      "bf-cache",
+      "image-delivery-insight",
+      "legacy-javascript-insight",
+      "network-dependency-tree-insight",
+      "render-blocking-insight"
+    ],
+    "warnings": []
+  },
+  {
+    "mode": "mobile",
+    "v": "13.4.1",
+    "config": {
+      "rttMs": 150,
+      "throughputKbps": 1638.4,
+      "requestLatencyMs": 562.5,
+      "downloadThroughputKbps": 1474.5600000000002,
+      "uploadThroughputKbps": 675,
+      "cpuSlowdownMultiplier": 4
+    },
+    "scores": {
+      "performance": 90,
+      "accessibility": 100,
+      "best-practices": 100,
+      "seo": 63
+    },
+    "metrics": {
+      "largest-contentful-paint": 2869.9689,
+      "first-contentful-paint": 775.9844500000002,
+      "total-blocking-time": 267.9999999999999,
+      "cumulative-layout-shift": 0,
+      "speed-index": 850.3180579917589
+    },
+    "fail": [
+      "largest-contentful-paint",
+      "total-blocking-time",
+      "max-potential-fid",
+      "mainthread-work-breakdown",
+      "unused-javascript",
+      "is-crawlable",
+      "bf-cache",
+      "image-delivery-insight",
+      "legacy-javascript-insight",
+      "network-dependency-tree-insight",
+      "render-blocking-insight"
+    ],
+    "warnings": []
+  },
+  {
+    "mode": "desktop",
+    "v": "13.4.1",
+    "config": {
+      "rttMs": 40,
+      "throughputKbps": 10240,
+      "requestLatencyMs": 0,
+      "downloadThroughputKbps": 0,
+      "uploadThroughputKbps": 0,
+      "cpuSlowdownMultiplier": 1
+    },
+    "scores": {
+      "performance": 100,
+      "accessibility": 100,
+      "best-practices": 100,
+      "seo": 63
+    },
+    "metrics": {
+      "largest-contentful-paint": 760.2631249999998,
+      "first-contentful-paint": 228.01049999999998,
+      "total-blocking-time": 19,
+      "cumulative-layout-shift": 0,
+      "speed-index": 420.7852451280281
+    },
+    "fail": [
+      "unused-javascript",
+      "is-crawlable",
+      "bf-cache",
+      "image-delivery-insight",
+      "legacy-javascript-insight",
+      "network-dependency-tree-insight",
+      "render-blocking-insight"
+    ],
+    "warnings": []
+  },
+  {
+    "mode": "mobile",
+    "v": "13.4.1",
+    "config": {
+      "rttMs": 150,
+      "throughputKbps": 1638.4,
+      "requestLatencyMs": 562.5,
+      "downloadThroughputKbps": 1474.5600000000002,
+      "uploadThroughputKbps": 675,
+      "cpuSlowdownMultiplier": 4
+    },
+    "scores": {
+      "performance": 90,
+      "accessibility": 100,
+      "best-practices": 100,
+      "seo": 63
+    },
+    "metrics": {
+      "largest-contentful-paint": 2870.0935,
+      "first-contentful-paint": 821.04675,
+      "total-blocking-time": 267.5,
+      "cumulative-layout-shift": 0,
+      "speed-index": 897.281973492291
+    },
+    "fail": [
+      "largest-contentful-paint",
+      "total-blocking-time",
+      "max-potential-fid",
+      "mainthread-work-breakdown",
+      "unused-javascript",
+      "is-crawlable",
+      "bf-cache",
+      "image-delivery-insight",
+      "legacy-javascript-insight",
+      "network-dependency-tree-insight",
+      "render-blocking-insight"
+    ],
+    "warnings": []
+  }
+]

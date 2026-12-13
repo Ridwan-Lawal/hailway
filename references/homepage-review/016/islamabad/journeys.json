@@ -1,0 +1,55 @@
+{
+  "cases": [
+    {
+      "direction": "islamabad_airport to blue_area",
+      "name": "Standard taxi",
+      "total": "PKR 3,000",
+      "complete": true,
+      "restart": true
+    },
+    {
+      "direction": "islamabad_airport to blue_area",
+      "name": "Executive",
+      "total": "PKR 4,500",
+      "complete": true,
+      "restart": true
+    },
+    {
+      "direction": "islamabad_airport to blue_area",
+      "name": "People carrier",
+      "total": "PKR 5,500",
+      "complete": true,
+      "restart": true
+    },
+    {
+      "direction": "blue_area to islamabad_airport",
+      "unsupported": true
+    },
+    {
+      "direction": "islamabad_airport to f7_markaz",
+      "name": "Standard taxi",
+      "total": "PKR 3,500",
+      "complete": true,
+      "restart": true
+    },
+    {
+      "direction": "islamabad_airport to f7_markaz",
+      "name": "Executive",
+      "total": "PKR 5,000",
+      "complete": true,
+      "restart": true
+    },
+    {
+      "direction": "islamabad_airport to f7_markaz",
+      "name": "People carrier",
+      "total": "PKR 6,500",
+      "complete": true,
+      "restart": true
+    },
+    {
+      "direction": "f7_markaz to islamabad_airport",
+      "unsupported": true
+    }
+  ],
+  "errors": []
+}

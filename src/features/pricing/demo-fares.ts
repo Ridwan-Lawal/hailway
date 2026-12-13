@@ -1,9 +1,10 @@
+import { demo } from "@/lib/demo";
 import data from "../../../data/demo-fares.json";
 import type { ValidatedJourney } from "../journey/validate-journey";
 
 type Vehicle = (typeof data.vehicleClasses)[number];
-type Route = Omit<(typeof data.routes)[number], "pricesPence"> & {
-  pricesPence: Record<string, number>;
+type Route = Omit<(typeof data.routes)[number], "pricesMinor"> & {
+  pricesMinor: Record<string, number>;
 };
 type Fixture = Omit<typeof data, "routes"> & { routes: Route[] };
 
@@ -34,8 +35,10 @@ function identifiers(records: { id: string }[], kind: string) {
 export function readDemoFares(fixture: Fixture) {
   requireFixture(
     fixture.demoOnly &&
-      fixture.currency === "GBP" &&
-      fixture.minorUnit === "pence" &&
+      fixture.schemaVersion === data.schemaVersion &&
+      fixture.currency === demo.currency &&
+      fixture.timeZone === demo.timeZone &&
+      fixture.minorUnit === demo.minorUnit &&
       fixture.oneWayOnly &&
       !fixture.inferReverseFares &&
       fixture.priceUnit === "vehicle_per_one_way_journey",
@@ -65,7 +68,7 @@ export function readDemoFares(fixture: Fixture) {
     order.add(displayOrder);
   }
   const directions = new Set<string>();
-  for (const { id, originId, destinationId, pricesPence } of fixture.routes) {
+  for (const { id, originId, destinationId, pricesMinor } of fixture.routes) {
     requireFixture(
       locations.has(originId) &&
         locations.has(destinationId) &&
@@ -76,16 +79,16 @@ export function readDemoFares(fixture: Fixture) {
     requireFixture(!directions.has(key), `Duplicate direction: ${id}`);
     directions.add(key);
     requireFixture(
-      !!pricesPence &&
-        typeof pricesPence === "object" &&
-        !Array.isArray(pricesPence) &&
-        Object.keys(pricesPence).every((key) => vehicles.has(key)),
+      !!pricesMinor &&
+        typeof pricesMinor === "object" &&
+        !Array.isArray(pricesMinor) &&
+        Object.keys(pricesMinor).every((key) => vehicles.has(key)),
       `Invalid vehicle prices: ${id}`,
     );
     for (const vehicle of vehicles) {
-      const price = pricesPence[vehicle];
+      const price = pricesMinor[vehicle];
       requireFixture(
-        Object.hasOwn(pricesPence, vehicle) &&
+        Object.hasOwn(pricesMinor, vehicle) &&
           Number.isSafeInteger(price) &&
           price >= 0,
         `Missing or invalid fare: ${id} / ${vehicle}`,
@@ -105,7 +108,7 @@ export { fleet };
 
 type Limit = "passengers" | "bags";
 export type FareOption = Vehicle & {
-  pricePence: number;
+  priceMinor: number;
   exceeded: Limit[];
 };
 export type Comparison =
@@ -124,7 +127,7 @@ export function compareFares(journey: ValidatedJourney): Comparison {
     if (journey.passengers > vehicle.passengerLimit)
       exceeded.push("passengers");
     if (journey.bags > vehicle.bagLimit) exceeded.push("bags");
-    return { ...vehicle, pricePence: route.pricesPence[vehicle.id], exceeded };
+    return { ...vehicle, priceMinor: route.pricesMinor[vehicle.id], exceeded };
   });
   return {
     kind: options.some((option) => !option.exceeded.length)
@@ -134,11 +137,15 @@ export function compareFares(journey: ValidatedJourney): Comparison {
   };
 }
 
-const pounds = new Intl.NumberFormat("en-GB", {
+// Specify both fraction limits. Some ICU versions default PKR to zero digits.
+const money = new Intl.NumberFormat(demo.locale, {
   style: "currency",
-  currency: data.currency,
+  currency: demo.currency,
+  currencyDisplay: "code",
+  minimumFractionDigits: 2,
+  maximumFractionDigits: 2,
   trailingZeroDisplay: "stripIfInteger",
 });
-export function formatFare(pence: number) {
-  return pounds.format(pence / 100);
+export function formatFare(minor: number) {
+  return money.format(minor / demo.unitsPerRupee).replace(/\s+/g, " ");
 }

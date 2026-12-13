@@ -1,0 +1,99 @@
+{
+  "browser": "153.0.8010.36",
+  "routes": {
+    "/": {
+      "title": "Islamabad airport transfers | Hailway Airport Transfers demo",
+      "robots": "noindex, nofollow",
+      "lang": "en-PK",
+      "h1": "Islamabad\nairport transfers.",
+      "devIndicators": 0,
+      "images": 8,
+      "exampleEmail": true
+    },
+    "/book": {
+      "title": "Book a transfer | Hailway Islamabad demo",
+      "robots": "noindex, nofollow",
+      "lang": "en-PK",
+      "h1": "Your journey.",
+      "devIndicators": 0,
+      "images": 4,
+      "exampleEmail": true
+    },
+    "/book/review": {
+      "title": "Review your journey | Hailway Islamabad demo",
+      "robots": "noindex, nofollow",
+      "lang": "en-PK",
+      "h1": "Start with a journey.",
+      "devIndicators": 0,
+      "images": 3,
+      "exampleEmail": true
+    },
+    "/services": {
+      "title": "Services | Hailway Islamabad demo",
+      "robots": "noindex, nofollow",
+      "lang": "en-PK",
+      "h1": "From the airport\nto the city.",
+      "devIndicators": 0,
+      "images": 5,
+      "exampleEmail": true
+    },
+    "/about": {
+      "title": "About us | Hailway Islamabad demo",
+      "robots": "noindex, nofollow",
+      "lang": "en-PK",
+      "h1": "After the flight.",
+      "devIndicators": 0,
+      "images": 4,
+      "exampleEmail": true
+    },
+    "/contact": {
+      "title": "Contact us | Hailway Islamabad demo",
+      "robots": "noindex, nofollow",
+      "lang": "en-PK",
+      "h1": "Talk through\nyour trip.",
+      "devIndicators": 0,
+      "images": 3,
+      "exampleEmail": true
+    },
+    "/faq": {
+      "title": "Frequently asked questions | Hailway Islamabad demo",
+      "robots": "noindex, nofollow",
+      "lang": "en-PK",
+      "h1": "Trip FAQs.",
+      "devIndicators": 0,
+      "images": 3,
+      "exampleEmail": true
+    },
+    "/fleet": {
+      "title": "Our fleet | Hailway Islamabad demo",
+      "robots": "noindex, nofollow",
+      "lang": "en-PK",
+      "h1": "Space to travel.",
+      "devIndicators": 0,
+      "images": 6,
+      "exampleEmail": true
+    }
+  },
+  "assets": {
+    "/brand/logo-inverse.svg": 2338,
+    "/brand/logo.svg": 2338,
+    "/brand/mark.svg": 214,
+    "/images/hero/approach-desktop.webp": 141810,
+    "/images/hero/approach-mobile.webp": 70682,
+    "/images/hero/arrivals.webp": 242190,
+    "/images/hero/group.webp": 194720,
+    "/images/hero/pickup.webp": 168842,
+    "/images/vehicles/executive.webp": 82606,
+    "/images/vehicles/people-carrier.webp": 106848,
+    "/images/vehicles/saloon.webp": 79146
+  },
+  "hidden": {
+    "/references/homepage-review/016/README.md": 404,
+    "/design-system": 404,
+    "/data/demo-fares.json": 404,
+    "/.env": 404,
+    "/asset-review": 404,
+    "/spec.md": 404
+  },
+  "errors": []
+}

@@ -1,8 +1,9 @@
 "use client";
+import { demo } from "@/lib/demo";
 
 import {
-  createContext,
-  useContext,
+  useLayoutEffect,
+  useRef,
   useState,
   useSyncExternalStore,
   type SubmitEvent,
@@ -12,12 +13,12 @@ import {
   locations,
   routes,
 } from "../../../data/demo-fares.json";
-import { defaultPickupDate } from "./london-time";
+import { useBooking } from "../booking/session";
+import { defaultPickupDate } from "./service-time";
 import {
   validateJourney,
   type JourneyErrors,
   type JourneyInput,
-  type ValidatedJourney,
 } from "./validate-journey";
 
 const endpoints = [
@@ -40,34 +41,32 @@ function locationLabel(id: string) {
   return locations.find((location) => location.id === id)?.label;
 }
 
-export const JourneySubmission = createContext<
-  (journey: ValidatedJourney | null) => void
->(() => {
-  throw new Error("JourneyForm needs a submission handler");
-});
-
-export function JourneyForm() {
-  const setSubmitted = useContext(JourneySubmission);
+export function JourneyForm({ dedicated = false }: { dedicated?: boolean }) {
+  const { draft, change } = useBooking();
+  const prefix = dedicated ? "book-" : "";
+  const compared = useRef(false);
+  useLayoutEffect(() => {
+    if (!compared.current) return;
+    compared.current = false;
+    const target = document.getElementById("vehicles");
+    target?.focus({ preventScroll: true });
+    target?.scrollIntoView({ block: "start" });
+  });
   const defaultDate = useSyncExternalStore(subscribeOnce, clientDate, () => "");
-  const [fields, setFields] = useState({
+  const input: JourneyInput = draft ?? {
     originId: initialJourney.originId,
     destinationId: initialJourney.destinationId,
-    pickupLocalDate: null as string | null,
+    pickupLocalDate: defaultDate,
     pickupLocalTime: initialJourney.pickupLocalTime,
     passengers: String(initialJourney.passengers),
     bags: String(initialJourney.bags),
-  });
-  const input: JourneyInput = {
-    ...fields,
-    pickupLocalDate: fields.pickupLocalDate ?? defaultDate,
   };
   const [errors, setErrors] = useState<JourneyErrors>({});
   const [routeNotice, setRouteNotice] = useState("");
 
   function edit(changes: Partial<JourneyInput>) {
     const next = { ...input, ...changes };
-    setFields(next);
-    setSubmitted(null);
+    change(next, null);
     setRouteNotice("");
     // Recheck existing errors only. Cross-field errors can be fixed from either field.
     if (Object.keys(errors).length) {
@@ -99,15 +98,17 @@ export function JourneyForm() {
     event.preventDefault();
     const form = event.currentTarget;
     const result = validateJourney(input);
-    setFields(input);
+
     setRouteNotice("");
     if (result.valid) {
       setErrors({});
-      setSubmitted(result.journey);
+      compared.current = !dedicated;
+      change(input, result.journey);
+      if (dedicated) window.history.pushState(null, "", "#choose");
       return;
     }
 
-    setSubmitted(null);
+    change(input, null);
     setErrors(result.errors);
     requestAnimationFrame(() => {
       form.querySelector<HTMLElement>('[aria-invalid="true"]')?.focus();
@@ -116,7 +117,7 @@ export function JourneyForm() {
 
   function control(name: keyof JourneyInput) {
     return {
-      id: name,
+      id: prefix + name,
       name,
       required: true,
       value: input[name],
@@ -124,14 +125,14 @@ export function JourneyForm() {
         event: React.ChangeEvent<HTMLSelectElement | HTMLInputElement>,
       ) => edit({ [name]: event.target.value }),
       "aria-invalid": errors[name] ? true : undefined,
-      "aria-describedby": errors[name] ? `${name}-error` : undefined,
+      "aria-describedby": errors[name] ? `${prefix}${name}-error` : undefined,
     };
   }
 
   function error(name: keyof JourneyInput) {
     return (
       errors[name] && (
-        <p className="field-error mt-2" id={`${name}-error`}>
+        <p className="field-error mt-2" id={`${prefix}${name}-error`}>
           {errors[name]}
         </p>
       )
@@ -142,17 +143,17 @@ export function JourneyForm() {
 
   return (
     <form
-      aria-labelledby="journey-title"
+      aria-labelledby={prefix + "journey-title"}
       noValidate
       onSubmit={submit}
-      onInput={() => setSubmitted(null)}
+      onInput={() => change(input, null)}
     >
       <div className="flex items-baseline justify-between flex-wrap gap-x-3 gap-y-1 mb-3 @sm:mb-5">
-        <h2 className="type-h4" id="journey-title">
-          Sample journey
+        <h2 className="type-h4" id={prefix + "journey-title"}>
+          {dedicated ? "Trip details" : "Plan your journey"}
         </h2>
         <p className="type-body-small text-muted-foreground">
-          One way · London time
+          {dedicated ? "One way" : "Demo"} · {demo.timeLabel}
         </p>
       </div>
       <noscript>Enable JavaScript to check this sample journey.</noscript>
@@ -162,7 +163,7 @@ export function JourneyForm() {
       >
         {endpoints.map(([name, label]) => (
           <div key={name} className="min-w-0">
-            <label htmlFor={name} className="field-label mb-1">
+            <label htmlFor={prefix + name} className="field-label mb-1">
               {label}
             </label>
             <div className="relative grid">
@@ -209,7 +210,7 @@ export function JourneyForm() {
         <div className="grid grid-cols-1 gap-x-3 gap-y-2 @min-[18rem]:grid-cols-[1.12fr_1fr] @sm:grid-cols-2 @sm:gap-field-gap">
           {details.map(([name, label, type]) => (
             <div key={name} className="min-w-0">
-              <label htmlFor={name} className="field-label mb-1">
+              <label htmlFor={prefix + name} className="field-label mb-1">
                 {label}
               </label>
               <input

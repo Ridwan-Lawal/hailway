@@ -1,3 +1,4 @@
+import { demo } from "@/lib/demo";
 import { breakpoint } from "../../../data/tokens.json";
 import { JourneyForm } from "@/features/journey/journey-form";
 
@@ -12,7 +13,7 @@ export function HeroSection() {
           id="hero-title"
           className="type-display-xl -ml-[0.055em] @max-[10rem]:type-h2"
         >
-          <span className="block">London</span>{" "}
+          <span className="block">{demo.city}</span>{" "}
           <span className="inline-block max-w-full align-top @compact:block">
             airport
           </span>{" "}
@@ -21,8 +22,8 @@ export function HeroSection() {
           </span>
         </h1>
         <p className="type-body mt-3 @compact:mt-4 max-w-[36ch] text-balance text-muted-foreground @compact:type-body-large">
-          Compare fixed sample fares and find the right vehicle for your
-          journey.
+          Compare sample fares from the airport to Blue Area or F-7 Markaz.
+          Choose a car that fits your group.
         </p>
       </div>
       <HeroPhotography />
@@ -65,10 +66,10 @@ function HeroPhotography() {
         <img
           src={desktop}
           width={2098}
-          height={750}
+          height={749}
           loading="eager"
           fetchPriority="high"
-          alt="Silver saloon passing an airport terminal"
+          alt="Yellow taxi on the airport approach"
           className="relative block h-auto w-full object-cover object-[55%_56%] before:absolute before:inset-0 before:grid before:place-items-center before:bg-inverse-background before:p-3 before:text-center before:content-[attr(alt)]"
         />
       </picture>

@@ -2,7 +2,7 @@
 
 Version 2 · 11 December 2026 · Proposed implementation baseline
 
-Hailway is a working name for a single operator's London airport-transfer website and booking workspace. This document plans the whole product. The first implementation milestone remains a homepage and sample fare experience for the prospect to review. Actual brand, territory, fleet, tariffs, operating policies and production engagement remain to be agreed.
+Hailway is a working name for a single operator's Islamabad airport-transfer website and booking workspace. This document plans the whole product. M1 is a customer demonstration with local journey planning, comparison and review. Actual brand, exact coverage, fleet, tariffs, operating policies and production engagement remain to be agreed.
 
 ## 1. Evidence and product outcome
 
@@ -20,7 +20,7 @@ The developer wants the full project planned here for Codex implementation, with
 
 | Stage | Included | Completion boundary |
 |---|---|---|
-| M1 design preview | Responsive homepage, six journey inputs, illustrative directional fares, capacity comparison, selection summary, meaningful states and GSAP | Prospect can judge the design on a phone; no real booking or charge |
+| M1 design preview | Responsive marketing pages, six journey inputs, illustrative directional fares, capacity comparison, local review, completion and GSAP | Prospect can judge the design on a phone; no real booking or charge |
 | M2 booking foundation | Persistent server quotes, guest requests, acknowledgement, staff sign-in and request detail, secure guest access | One submitted request is visible to passenger and staff even if email fails |
 | M3 operations | Confirmation/decline, named resource reservations, assisted bookings, schedule, fare publishing, changes/cancellation | Staff can run one-way journeys end to end in a sandbox |
 | M4 payments | Cash recording, hosted online checkout, requested eligible wallets, signed provider events, refunds/reconciliation | Tested cash and online money lifecycles independent of booking lifecycle |
@@ -30,7 +30,7 @@ All five requested payment methods remain intended production scope. An unavaila
 
 Modes are `demo`, `sandbox` and `live`, controlled on the server. Demo uses the supplied fixtures and collects no customer details. Sandbox uses synthetic bookings and test integrations. Live cannot load demo tariffs, sample contact destinations or test payment keys. No code-only switch makes unresolved business policies approved.
 
-**Initial release:** one operator, one currency (GBP), English UK, one-way trips, guest passengers, manually confirmed bookings, manual resource allocation, staff-recorded assisted channels. The operator workspace is part of this proposed full scope, not a client-approved feature yet.
+**Initial release:** one operator, one currency (PKR), English (Pakistan), one-way trips, guest passengers, manually confirmed bookings, manual resource allocation, staff-recorded assisted channels. The operator workspace is part of this proposed full scope, not a client-approved feature yet.
 
 **Deferred:** return itineraries, extra stops, customer accounts, corporate billing, driver app, live tracking, flight feeds, automatic dispatch, inbound WhatsApp ingestion, surge pricing, loyalty schemes, multi-operator marketplace and AI features. Special luggage or assistance requests use an assisted process until real capability is known.
 
@@ -40,7 +40,7 @@ Modes are `demo`, `sandbox` and `live`, controlled on the server. Demo uses the 
 |---|---|---|
 | P01 | Understand the service | Homepage identifies airport transfers, exposes the form early and provides visible contact alternatives |
 | P02 | Enter a journey | Labelled pickup, drop-off, pickup date, pickup time, passengers and standard bags; preserve entries on errors |
-| P03 | Compare fares | Show total GBP per vehicle, class, both capacities, inclusions and whether the class fits; no contact details required to see priced options |
+| P03 | Compare fares | Show total PKR per vehicle, class, both capacities, inclusions and whether the class fits; no contact details required to see priced options |
 | P04 | Correct the trip | Changing any journey field invalidates the displayed quote and choice; a stale async response cannot restore old results |
 | P05 | Choose a suitable class | Only classes passing passenger and bag limits can continue; give a readable reason for ineligible options |
 | P06 | Request a ride | Server validates an unexpired quote, contact details, policy acknowledgement and trip data; repeated submission returns the same booking |
@@ -52,25 +52,25 @@ Modes are `demo`, `sandbox` and `live`, controlled on the server. Demo uses the 
 
 ### Form and contact contract
 
-Pickup time means the time the passenger requests to meet the driver. Display `London time` and the date-specific GMT/BST offset where helpful. A flight's scheduled landing time is separate optional information. No automatic flight adjustment is promised in the initial release. Require a flight number for airport pickup only if the approved policy requires it; provide a deliberate unknown/not-applicable route to staff review.
+Pickup time means the time the passenger requests to meet the driver. Display `Pakistan time` and the UTC+05:00 offset where helpful. A flight's scheduled landing time is separate optional information. No automatic flight adjustment is promised in the initial release. Require a flight number for airport pickup only if the approved policy requires it; provide a deliberate unknown/not-applicable route to staff review.
 
 Passenger counts are positive safe integers; bags are nonnegative safe integers. Do not silently clamp a group to a vehicle's limit. The demo's bag size is explicitly illustrative. Production bag definitions and accessibility/child-seat capability require operator input.
 
 For online requests collect booker name, email and international-format phone. `Booking for someone else` reveals traveller name and contact. Do not require the traveller to create an account. The booker manages and pays; the traveller receives only the information/permissions agreed for their role. Staff can record phone bookings without inventing an email; missing email requires a recorded alternate confirmation channel.
 
-Use `Europe/London` independently of the visitor's or developer's device timezone. Store intended local date/time, zone, chosen offset and resulting UTC instant. Reject nonexistent local times. For repeated times, production asks which occurrence, labelled with both offsets; M1 can instead request a different time and offer assistance. Do not silently choose an occurrence.
+Use `Asia/Karachi` independently of the visitor's or developer's device timezone. Store intended local date/time, zone, chosen offset and resulting UTC instant. Reject nonexistent local times. For repeated times, production asks which occurrence, labelled with both offsets; M1 can instead request a different time and offer assistance. Do not silently choose an occurrence.
 
-The operator supplies a minimum notice window and service hours before live use. When a journey is too soon, retain inputs and offer contact; do not promise immediate dispatch. Demo requires a future pickup and uses today plus seven London calendar days at 10:30 as its initial date.
+The operator supplies a minimum notice window and service hours before live use. When a journey is too soon, retain inputs and offer contact; do not promise immediate dispatch. Demo requires a future pickup and uses today plus seven Islamabad calendar days at 10:30 as its initial date.
 
 ## 4. Fare contract
 
-Fares are deterministic operator-owned records. Use integer pence and `GBP`; a quoted total is for one vehicle and one leg. A directional route and vehicle class resolve to one applicable published rate version. No reverse-route assumption, distance fallback, per-person multiplication or inferred surcharge.
+Fares are deterministic operator-owned records. Use integer paisa and `PKR`; a quoted total is for one vehicle and one leg. A directional route and vehicle class resolve to one applicable published rate version. No reverse-route assumption, distance fallback, per-person multiplication or inferred surcharge.
 
 1. Resolve endpoints into approved canonical locations or fare zones. Demo contains exact locations. Production can start with approved airport/terminal-to-postcode-zone pairs, with the full street address collected before submission. Validate the address/zone relationship through the chosen address service or explicitly flag it for staff verification before acceptance.
 2. Reject invalid time or party data. An unsupported route is a valid enquiry, not a zero-price result.
 3. Select one effective published rate per direction and class for the pickup instant. Initially there are no time-of-day surcharges. If overlapping rules match, return a configuration error and alert staff; do not choose one arbitrarily.
 4. Check both vehicle capacities. Fare availability does not establish operational capacity. Before confirmation, use the wording `Fare available — subject to operator confirmation`.
-5. Issue a server quote with ID, immutable line items, tariff version, policy version, canonical journey, GBP total, creation time and expiry. Proposed quote validity: 15 minutes, configurable and displayed. Expiry limits submission, not the lifespan of a subsequently accepted agreement.
+5. Issue a server quote with ID, immutable line items, tariff version, policy version, canonical journey, PKR total, creation time and expiry. Proposed quote validity: 15 minutes, configurable and displayed. Expiry limits submission, not the lifespan of a subsequently accepted agreement.
 6. On request submission, validate the quote against the exact journey and choice. Keep the submitted quote snapshot. A later tariff edit cannot silently change its price.
 
 Required charges, tax treatment, parking, waiting, tolls and extras must be represented consistently in the total and the approved policy. A fixed fare with an unspecified compulsory fee is not ready for live sale. Marketing examples must be generated from published rates or clearly labelled as illustrative; never maintain competing manually typed totals.
@@ -79,7 +79,11 @@ Unknown routes lead to `Ask for a quote`: collect the journey and contact as a q
 
 ### Preview fixtures
 
-Use [data/demo-fares.json](data/demo-fares.json) as the only source of sample rates and capacities. Retain the existing two route examples and three classes for continuity. All figures are illustrative, not competitor or client rates. Show a persistent preview label near prices. Endpoint editing, unsupported directions, over-capacity parties and the ability to choose a class are real demo interactions. End a selection with `Sample selection only. No ride has been booked.`
+Use [data/demo-fares.json](data/demo-fares.json) as the only source of sample rates and capacities. Start at Islamabad International Airport with Blue Area, Islamabad selected. The second destination is F-7 Markaz, Islamabad. Start with two passengers and two bags. Standard taxi, Executive and People carrier retain their class IDs and capacities. Each one-way price is stored in paisa (100 per rupee). All figures are illustrative, not competitor or client rates. Show a persistent preview label near prices. Endpoint editing, unsupported directions, over-capacity parties and the ability to choose a class are real demo interactions. Label a selection with `Sample selection only. No ride has been booked.`
+
+The homepage and dedicated booking flow share one draft and selection. Customers can review the trip, change class or edit the journey. Any edit clears results and selection immediately. At completion the pickup must still be strictly in the future. Otherwise retain the draft and require a new comparison. “Complete demo” clears the trip and shows “No ride has been booked and no payment has been taken.” Direct visits without a selection lead back to journey entry. Never request personal information, create a reference or send a message in this demonstration.
+
+Services are examples pending confirmation. Unsupported and oversized journeys offer editing and contact guidance. The developer authorises Demo WhatsApp on +234 905 897 2790. Only a deliberate click opens wa.me with a static service enquiry. Never include trip information or send automatically. bookings@hailway.example remains illustrative. There is no operator phone number in this demo. The fleet page explains the three classes without promising an exact model. About and FAQ explain the concept and distinguish planned payments from current behaviour.
 
 ## 5. The proposed commitment model
 
@@ -111,7 +115,7 @@ Display the current contractual charge, collected amount, refunded amount and ou
 | O01 | Secure access | Invite-only staff; manager and dispatcher permissions; server verification on every protected operation |
 | O02 | Request queue | Filter/search by pickup date, reference, state, source, payment issue and assignment; show request age and action priority |
 | O03 | Acceptance | Review full address, price, capacities, lead time, driver and vehicle; save acceptance, two resource reservations, audit event and notification outbox atomically |
-| O04 | Schedule | Show London-local journeys, actual occupied intervals and blackout periods; a list view works on phones |
+| O04 | Schedule | Show Islamabad-local journeys, actual occupied intervals and blackout periods; a list view works on phones |
 | O05 | Assisted booking | Record `phone`, `whatsapp`, `email` or `web` source with the same pricing, validation, reservation and audit rules |
 | O06 | Fare maintenance | Managers draft, validate, preview and publish route/class rates; publishing is atomic and existing agreement snapshots remain unchanged |
 | O07 | Exceptions | Visible queue for failed notifications, uncertain payments, refunds, conflicting amendments and overdue operational actions |
@@ -139,6 +143,6 @@ Keep confirmation and payment receipts separate. Acknowledgement, confirmation, 
 
 ## 8. Content, privacy and release
 
-Hailway, demo prices and capacities are placeholders. Do not invent testimonials, ratings, licence details, fleet sizes, cancellation promises, staffing hours or flight tracking. Use approved company/contact details and owned/licensed imagery. Driver data needed for the applicable operator regime must be collected and delivered through an approved workflow; see the conditional TfL evidence in [sources.md](sources.md).
+Hailway, demo prices and capacities are placeholders. Do not invent testimonials, ratings, licence details, fleet sizes, cancellation promises, staffing hours or flight tracking. Use approved company/contact details and owned/licensed imagery. Driver data needed for the applicable operator regime must be collected and delivered through an approved workflow. Confirm local requirements with the operator before live use.
 
 Booker and traveller data must be private; a human-friendly reference is not authentication. A successful web submission creates a revocable guest session for the submitting browser, so a mail outage does not prevent viewing that request. Email supplies a separate recovery link. Staff-entered trips without an email use staff-assisted recovery through an approved verified channel. Use scoped guest sessions, redact logs, avoid third-party scripts on private pages, and establish retention/access responsibilities before live use. Preview deployments are labelled and not indexed. Delivery checks, release gates and operational recovery are in [validation.md](validation.md); implementation order is in [tasks.md](tasks.md).

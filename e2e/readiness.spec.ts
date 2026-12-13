@@ -1,7 +1,7 @@
 import { test, expect } from "@playwright/test";
 
 for (const mode of ["browser", "polyfill"]) {
-  test(`London validation and recovery with ${mode} time handling`, async ({
+  test(`Pakistan validation and recovery with ${mode} time handling`, async ({
     page,
   }) => {
     if (mode === "polyfill") {
@@ -21,11 +21,11 @@ for (const mode of ["browser", "polyfill"]) {
     await expect(page.locator("#originId")).toHaveAccessibleDescription(
       /Choose a pickup/,
     );
-    await page.locator("#originId").selectOption("heathrow_t5");
+    await page.locator("#originId").selectOption("islamabad_airport");
     for (const [day, local, reason] of [
       ["2026-12-13", "11:59", "later pickup"],
-      ["2027-03-28", "01:30", "skipped"],
-      ["2027-10-31", "01:30", "twice"],
+      ["2026-12-13", "17:00", "later pickup"],
+      ["2026-12-13", "", "valid pickup"],
     ]) {
       await date.fill(day);
       await time.fill(local);
@@ -34,11 +34,12 @@ for (const mode of ["browser", "polyfill"]) {
       await expect(time).toHaveAccessibleDescription(new RegExp(reason));
       await expect(page.getByRole("radio")).toHaveCount(0);
     }
-    await time.fill("02:30");
+    await date.fill("2027-10-31");
+    await time.fill("01:30");
     await submit.click();
     await expect(page.locator("#vehicles")).toBeFocused();
     await expect(page.locator(".journey-details")).toContainText(
-      "31 Oct 2027, 02:30 London time",
+      "31 Oct 2027, 01:30 Pakistan time",
     );
     await expect(page.getByRole("radio")).toHaveCount(3);
   });
@@ -77,10 +78,10 @@ test("independent capacity explanations, edits and contact stay local", async ({
       "Sample selection only. No ride has been booked.",
     );
   }
-  await page.locator('header a[href="#contact"]').click();
+  await page.locator('footer a[href="#contact"]').click();
   for (const channel of await page.locator("summary").all())
     await channel.press("Enter");
-  await expect(page.locator("details[open]")).toHaveCount(3);
+  await expect(page.locator("details[open]")).toHaveCount(1);
   expect(unexpected).toEqual([]);
 });
 
@@ -92,14 +93,12 @@ test("forced colours show one wrapped location at enlarged text sizes", async ({
   await page.goto("/");
   await page.addStyleTag({ content: "html {font-size:200%}" });
   const pickup = page.getByLabel("Pickup", { exact: true });
-  await pickup.selectOption("paddington_station");
+  await pickup.selectOption("blue_area");
   await page.evaluate(() => document.fonts.ready);
   await pickup.blur();
-  await expect(pickup).toHaveValue("paddington_station");
+  await expect(pickup).toHaveValue("blue_area");
   const field = pickup.locator("..");
-  await expect(field.locator("span").last()).toHaveText(
-    "Paddington Station, London",
-  );
+  await expect(field.locator("span").last()).toHaveText("Blue Area, Islamabad");
   // Clearing just the native option's paint must not change the wrapped value.
   const visible = await field.screenshot();
   await pickup.evaluate((node: HTMLSelectElement) => {

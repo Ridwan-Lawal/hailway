@@ -2,6 +2,10 @@
 
 Status: revised planning draft, 11 December 2026. Hailway is a working name. This document distinguishes evidence from implementation choices so that Codex can proceed without turning earlier brainstorming into business promises.
 
+## Current market — Prompt 015B
+
+Islamabad, Pakistan supersedes all previous UK geography, contacts, time, currency and photography decisions in the historical entries below. Use Asia/Karachi, en-PK, PKR and two outgoing sample routes. Preserve class identifiers and capacity rules. Standard taxi is the public label for saloon. The user authorises a real link to the developer’s WhatsApp with a fixed greeting only. No operator telephone is supplied. Email stays illustrative. Generated scenes, prices, policies and vehicle identities still need operator review.
+
 ## 1. How to interpret a decision
 
 | Category | Meaning | Implementation treatment |
@@ -42,7 +46,7 @@ Use native Temporal where present and keep the locked fallback for other browser
 
 ### Product and fares
 
-Build for one operator with guest booking. Use GBP and directional route/vehicle fare records. A reverse journey can have its own rate. Begin with one-way journeys; do not silently apply a doubled outbound price to returns. Unsupported journeys receive a manual-quote path. No distance formula, demand pricing or date surcharge is inferred from the conversation.
+Build for one operator with guest booking. Use PKR and directional route/vehicle fare records. A reverse journey can have its own rate. Begin with one-way journeys; do not silently apply a doubled outbound price to returns. Unsupported journeys receive a manual-quote path. No distance formula, demand pricing or date surcharge is inferred from the conversation.
 
 Show fares before requesting full passenger contact information. Evaluate both passenger and luggage capacity. Preserve the accepted fare and policy snapshots; later administrative edits must not rewrite an existing agreement. Changing relevant journey details requires renewed pricing and eligibility checks. Keep payment status separate from booking status.
 
@@ -91,10 +95,24 @@ Milestones below are functional gates: **UI demo**, **operational pilot**, **onl
 
 Keep the first follow-up practical and centred on one real journey:
 
-1. For a Heathrow pickup tomorrow, who checks that you can fulfil it, and when should the passenger receive a confirmed booking?
+1. For an Islamabad airport pickup tomorrow, who checks that you can fulfil it, and when should the passenger receive a confirmed booking?
 2. May the ride be confirmed before online payment arrives, or must payment happen first? What should happen if the passenger does not pay?
 3. Could you send a sample fare sheet, vehicle capacities and the areas you cover, including what you meant by fixed dates?
 4. Who manages the vehicles/drivers and bookings received by phone, WhatsApp and email?
 5. Which business payment accounts do you already have, and what are your waiting, cancellation and refund rules?
 
 The full client contract is not agreed in the transcript. Keep the prospect-facing design demonstration bounded, while treating the larger plan as the user’s deliberate product investment. Record answers in this register and update the affected specification, screens, tests and customer wording together.
+
+## Prompt 015 — Customer preview
+
+Extend the demonstration through local vehicle review and completion. Retain the two routes, three classes and London time rules. Reuse one in-memory booking session across pages. A browser refresh deliberately forgets it. A completed demonstration creates no booking, payment, account or correspondence.
+
+Use the supplied fictional channels from [demo.ts](src/lib/demo.ts) throughout. Keep them separate from the fare fixture. The supplied references are [Ofcom drama numbers](https://www.ofcom.org.uk/phones-and-broadband/phone-numbers/numbers-for-drama) and [IANA example domain](https://www.iana.org/domains/root/db/example.html). Preview locally without dialling, mailing or opening a chat. Confirm ownership, service scope and contact handling before connecting any channel.
+
+Retain the approach and arrivals images. Use the new [illustrative fleet and pickup scene](references/asset-review/manifest.md) pending operator and usage approval. Services and payment methods remain proposals. Private presentation and deployment require separate approval.
+
+## Prompt 016 — Integrated preview acceptance
+
+- Completion enforces the original strict future rule again at activation. A journey can outlive its pickup while review is open. Compare the already resolved UTC instant against the current clock. If expired, preserve the inputs, remove the comparison and selection, focus the recovery heading and require fresh validation.
+- Keep the original artwork for the large presentation. Use responsive Next.js sizes for comparison rows. The [controlled phone test](references/homepage-review/016/README.md) showed lower transfer and earlier input readiness. No motion timing or branding changes were necessary.
+- Keep the original annotated M1 checkpoint intact. A separate local commit, a protected upload and sharing with reviewers each need explicit authorisation. No public release is approved.

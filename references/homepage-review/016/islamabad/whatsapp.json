@@ -1,0 +1,33 @@
+{
+  "destinations": {
+    "/": 2,
+    "/book": 1,
+    "/book/review": 1,
+    "/fleet": 2,
+    "/about": 2,
+    "/services": 2,
+    "/faq": 1,
+    "/contact": 2,
+    "contact": 1,
+    "floating": 1,
+    "footer": 1,
+    "home": 1,
+    "menu": 1,
+    "noFit": 1,
+    "unsupported": 1
+  },
+  "automaticExternalRequests": 0,
+  "interceptedBeforeNetwork": [
+    {
+      "host": "https://wa.me",
+      "path": "/2349058972790",
+      "keys": [
+        "text"
+      ],
+      "text": "Hi, I'd like to enquire about your airport transfer service in Islamabad.",
+      "method": "GET",
+      "referrer": null,
+      "body": null
+    }
+  ]
+}

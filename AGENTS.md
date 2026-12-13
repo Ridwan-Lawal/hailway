@@ -19,7 +19,7 @@ Read `README.md`, `spec.md`, `decisions.md`, `design.md`, `architecture.md`, `ta
 - Use pnpm and the committed lockfile. Use TypeScript, server-side validation and the established formatter/linter. Preserve unrelated changes.
 - Keep one feature-based Next.js application. Routes compose screens, features own product behaviour, and shared components provide reusable presentation. Default to Server Components with small, purposeful client boundaries. Add modules and integrations only when the current task needs them.
 - Keep domain services independent of React and HTTP handlers. Server code owns fares, status transitions, availability, roles and payment amounts.
-- Use integers in pence. Preserve quote, tariff and policy snapshots. Handle Europe/London local-time gaps/overlaps explicitly.
+- Store PKR amounts as integer paisa. Preserve quote, tariff and policy snapshots. Handle Asia/Karachi local-time gaps/overlaps explicitly.
 - Any accepted ride must reserve both real resources atomically. Use database enforcement and a meaningful concurrency test.
 - Persist business changes, audit facts and outbox jobs together. Retry external work after commit. Do not describe fire-and-forget promises as durable jobs.
 - Keep booking references separate from guest authentication. Enforce staff/guest authorization on every request, not just in navigation.

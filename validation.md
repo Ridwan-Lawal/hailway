@@ -15,11 +15,11 @@ Use a deterministic clock and realistic, explicitly fictional fixtures. Maintain
 | Area and scenario | Required result | Evidence |
 |---|---|---|
 | Directional pricing | Airport-to-zone and zone-to-airport use their own published rules. A missing direction produces a manual-quote outcome. | Pricing integration test |
-| Unknown or ambiguous route | No inferred price, guessed mileage fee, or successful £0 quote. The passenger receives a useful fallback. | Integration and passenger E2E |
+| Unknown or ambiguous route | No inferred price, guessed mileage fee, or successful PKR 0 quote. The passenger receives a useful fallback. | Integration and passenger E2E |
 | Capacity filtering | Passenger and luggage requirements are both satisfied. A vehicle that cannot carry the submitted load cannot be selected or accepted. | Domain and API checks |
 | Quote expiry or edited journey | Server rejects expired/mismatched quote identifiers and provides a repricing path; preserved input remains available. | Integration test |
 | Fare integrity | Browser edits to amount, currency, vehicle class, or fare-rule version cannot alter the authoritative charge. Accepted fare and terms remain snapshotted. | API integration test |
-| London time | Booking inputs use `Europe/London`, independent of device/server timezone. Nonexistent local times are rejected; repeated times require explicit resolution. | DST gap/overlap cases |
+| Pakistan time | Booking inputs use `Asia/Karachi`, independent of device/server timezone. Nonexistent local times are rejected; repeated times require explicit resolution. | Midnight, rollover and future boundaries |
 | Duplicate submission | A repeated submission key returns the same request; using it with a different payload fails clearly. | Concurrent API test |
 | Manual-channel entry | Staff enter phone, WhatsApp, and email journeys with their source recorded; the same validation, pricing, and reservation rules apply. | Staff E2E |
 | Vehicle or driver conflict | Concurrent acceptance cannot allocate either named resource to overlapping busy intervals. Touching endpoints follow the documented half-open interval rule. | Parallel database test |
@@ -31,7 +31,7 @@ Use a deterministic clock and realistic, explicitly fictional fixtures. Maintain
 | Creator access during email outage | Successful submission creates a scoped guest session; the submitting browser can still view the request. References/idempotency keys alone grant no access. | Passenger E2E |
 | Manual-quote conversion | Secure current offer acceptance creates one ordinary request; expired/replaced offers and repeat acceptance cannot create a second booking. | Enquiry-to-request E2E |
 
-For time handling, store the intended local datetime, IANA zone, resolved offset, and UTC instant. Tests must exercise both clock-change cases rather than assuming every day has 24 hours. See the [IANA timezone database](https://www.iana.org/time-zones) and [Temporal’s ambiguity explanation](https://tc39.es/proposal-temporal/docs/timezone.html).
+For time handling, store the intended local datetime, IANA zone, resolved offset, and UTC instant. Check local midnight on both sides of a calendar boundary and summer and winter offsets of +05:00. Retain generic gap and overlap handling without assuming annual clock changes. See the [IANA timezone database](https://www.iana.org/time-zones) and [Temporal’s ambiguity explanation](https://tc39.es/proposal-temporal/docs/timezone.html).
 
 ## 3. Payment race and recovery matrix
 
@@ -76,6 +76,17 @@ See the [audit, cross-browser matrix and device checklist](references/homepage-r
 
 The local demonstration is conditionally ready. Mobile performance remains below the preferred gate and one throttled readiness timeout did not reproduce. Neither a screen reader nor Apple Safari was verified. The [protected preview procedure](README.md#protected-vercel-preview-after-approval) requires explicit approval before upload and a signed-out denial check before sharing.
 
+### Customer application evidence — Prompt 015
+
+See the [route screenshots, real-time recordings and production measurements](references/homepage-review/015/README.md). Run the existing commands above on a fresh build. Playwright uses one worker to keep the local browser sessions within memory limits. The 31 Chrome tests include the original journeys, two real-playback regressions and seven multi-page cases. The 83 domain and contrast tests remain intact.
+
+1. Visit each of the eight routes directly. Verify the heading, active navigation, noindex and nofollow. Open the mobile menu by keyboard, dismiss it with Escape, check focus and scroll restoration, navigate and use Back and Forward.
+2. Compare the default trip from home. Select Executive, review it, change class, edit one field and go Back. Stale totals and completion must be unavailable. Reopening or refreshing review without a selection must offer a new journey.
+3. From /book switch examples, enter four passengers and three bags, and compare. Only the people carrier fits. Check the fare against the fixture. Revisit steps using history, complete locally, read the disclosure and start again. Check the network for journey data, external requests and form submissions.
+4. Intercept the WhatsApp destination in the browser before activation. Check the fixed greeting and the absence of automatic requests. Exercise the email preview and FAQ disclosures. Repeat with reduced motion and keyboard only. Check actual nonzero transforms on fresh, reloaded and slow visits with motion enabled. Verify cleanup after changing routes or motion preference.
+
+The Chrome width sweep covered 320, 360, 390, 768, 1024, 1280, 1440 and 1920 px. A second pass applied 200% root text size and forced colours at 320 and 768 px. Firefox and WebKitGTK each completed a local booking and FAQ smoke check. Repeat on physical iPhone Safari and Android Chrome, checking native date and time controls, pinch zoom, menu scroll restoration, VoiceOver or TalkBack focus and announcements, and touch selection. Automated and desktop browser checks alone cannot establish WCAG conformance.
+
 ### Production gate
 
 The production gate requires the meaningful integration/E2E cases above to pass in a production-like environment, plus these reviewed records:
@@ -93,3 +104,23 @@ The production gate requires the meaningful integration/E2E cases above to pass 
 Keep a short runbook for four practical incidents: notification outage, payment uncertainty, scheduling conflict, and database recovery. Each entry identifies the staff-visible symptom, responsible person, safe temporary behavior, reconciliation steps, and evidence required to close the incident. Do not solve a notification outage by deleting/recreating bookings or solve uncertain payment by asking the passenger to pay again immediately.
 
 After restoration, reconcile external payments and replay only unprocessed durable work with idempotency protection. Check future confirmed reservations against the authoritative schedule before reopening bookings. Release sign-off records the deployed version, tested scenarios, known limitations, operator decisions, and recovery-drill result. Stop optional testing once these gates are satisfied; broaden tests only for a concrete unresolved risk.
+
+### Integrated acceptance · Prompt 016
+
+See the [historical captures and acceptance notes](references/homepage-review/016/README.md) and [release allowlist](references/homepage-review/016/release.md). The original 83 unit and 31 browser tests still pass. Two additional Chrome cases check decoded vehicle thumbnail resolution and transfer paths, and revalidate the pickup on completion. With a July pickup at 10:30 British Summer Time, an attempt at 09:30 UTC must fail. A later attempt against another expired selection must also fail. Check focus, cleared prices, preserved inputs including zero bags, a later valid pickup, a fresh choice and successful local completion.
+
+For a protected preview, test signed-out denial of the optimised image endpoint as well as pages, direct assets and scripts. Device and assistive-technology review remain outstanding.
+
+## Current demonstration market · Prompt 015B
+
+The [Islamabad evidence](references/homepage-review/015B/README.md) supersedes earlier geography and contact expectations. Check the default seven-day offset at 18:59:59 and 19:00 UTC with device zones west and east of Pakistan. A 10:30 pickup expires at 05:30 UTC. Verify the seasonal offset stays +05:00. Compare each airport direction against the PKR fixture in display order. Reverse trips have no price. Four passengers with three bags can choose only the van.
+
+Keep network interception active for WhatsApp tests. Require deliberate activation, the authorised developer destination, a static greeting only and no referrer. No contact details or journey fields should be submitted automatically. Keep the email illustrative. Local results include 89 unit tests and 36 Chrome browser tests plus narrower Firefox and WebKitGTK smoke checks. Physical devices, assistive technology and account ownership or delivery are outside this verification.
+
+## Final Islamabad acceptance · Prompt 016
+
+Use the [final review](references/homepage-review/016/islamabad/README.md) and [hosted checks](references/homepage-review/016/islamabad/release.md#hosted-acceptance). The earlier acceptance entry in this file refers to the previous market. The fare fixture remains unchanged from 015B.
+
+At 768 px scroll the last fleet action to the bottom edge. Both ends must still hit Compare fares. Repeat at 390, 960 and 1440 px, then 1536 px with doubled text. Verify the WhatsApp action sits in normal flow on tablets and floats on wider editorial pages. Block outbound requests in automation. Verify the developer link contains just the static greeting.
+
+All eight required engineering checks passed with 89 unit tests and 37 production Chrome tests. The Firefox and WebKitGTK checks cover the default fare, Executive review, completion and FAQ. Check real devices, assistive technology, protection and hosted performance separately.

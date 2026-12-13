@@ -29,7 +29,7 @@ Next.js provides HTTP handlers but does not make work durable after a response o
 
 | Module | Owns |
 |---|---|
-| `features/journey` | Input validation, London time interpretation, endpoints, passenger and bag counts |
+| `features/journey` | Input validation, Pakistan time interpretation, endpoints, passenger and bag counts |
 | `features/pricing` | Tariff lookup, immutable quote creation, manual offers, eligibility |
 | `features/bookings` | Requests, transitions, revisions, changes/cancellation and staff actions |
 | `features/scheduling` | Driver/vehicle roster, busy intervals, blackouts, atomic reservations |
@@ -39,11 +39,19 @@ Next.js provides HTTP handlers but does not make work durable after a response o
 | `lib/integrations` | Email, payment and optional address adapters |
 | `lib/db`, `lib/auth`, `lib/config` | Infrastructure and validated private configuration |
 
-The static demo initialises its pickup date after hydration using London calendar days. `validateJourney(input, now)` uses native Temporal when present and dynamically imports `@js-temporal/polyfill` otherwise to reject skipped and repeated local times and resolve a future instant. The form owns the draft. `JourneyComparison` holds one validated snapshot and an optional selected class ID, clearing both together on edits. The hero remains server-rendered.
+The static demo initialises its pickup date after hydration using Islamabad calendar days. `validateJourney(input, now)` uses native Temporal when present and dynamically imports `@js-temporal/polyfill` otherwise to reject skipped and repeated local times and resolve a future instant. The root layout wraps server-rendered content with [BookingProvider](src/features/booking/session.tsx). Both entry points share one in-memory draft. Only the submitted state holds a validated journey and optional class ID. Editing discards both in the same state update. Review derives the suitable option and its fare from that snapshot. At completion, compare the immutable Pakistan pickup instant with the current browser clock. If pickup is no longer in the future, discard the comparison, focus recovery and keep the draft. A successful completion clears the draft and comparison. The eventual server must independently revalidate all time and quote limits. Refresh starts a fresh session. No personal data, storage, query string or server handoff is involved.
+
+BookingSteps uses browser history and a subscribed fragment to switch between entry and choice. `#choose` requires a current submission. Browser Back and Forward can restore a step without putting trip data in history. Native fragment entries are synchronised with the router to preserve Back across pages. Dedicated IDs avoid collisions with retained homepage controls. Review renders recovery when the selection is absent.
+
+Shared header and footer surround all routes. Marketing pages pass server content through the scoped PageMotion client boundary. Breakpoint and motion preference changes revert the context. Step changes rebuild it, and cleanup also disconnects row observers. Shared motion helpers register GSAP, while homepage choreography remains in its own route. Native dialog and disclosure controls handle the menu, email and FAQs. The shared WhatsApp anchor has an explicit external destination, no referrer and no access to booking state. It opens only on activation.
+
+[Regional configuration](src/lib/demo.ts) owns the city, country, locale, time label, service timezone, currency and demo contacts. Airport naming comes from the location fixture. Schema 3 checks currency, minor unit and timezone against these settings. Store pricesMinor in integer paisa and format PKR at the display boundary. Static vehicle imports give the image optimiser distinct source URLs as photography changes.
 
 For M1, `features/pricing` checks the local fixture on module load. Configuration defects throw `InvalidFareFixture`. The pure `compareFares` function returns priced options, a supported route with no fit, or an unsupported direction. These client-side results are illustrative. M2 must validate inputs against the server clock and resolve authoritative prices and eligibility on the server.
 
-The server page passes its sections as children to [HomeMotion](src/features/home/home-motion.tsx). A scoped `useGSAP` context owns the opening and three one-shot reveals. `gsap.matchMedia` reverts on breakpoint and motion preference changes. Section callbacks add their timelines to that context. One IntersectionObserver watches the first vehicle, first step and arrivals photo. The browser tracks intersections as content reflows. Each reveal stops observing its target on entry. Cleanup disconnects the observer and clears pending callbacks. There is no pinning, scroll progress tracking or manual refresh.
+The server page passes its sections as children to [HomeMotion](src/features/home/home-motion.tsx). A scoped `useGSAP` context owns the opening and one-shot reveals. The opening runs from the visible server layout at hydration. Paint timing can be reported late, so it never controls the playhead or triggers a new mask over readable content. Deep links to later sections and restored scroll positions bypass the opening.
+
+One IntersectionObserver tracks each fleet photo, numbered step, service title and arrivals image. Reflow follows the browser's own layout. Each subject runs once as it enters view. Only siblings crossing together stagger. This keeps the last car from completing its entrance below the viewport. No pinning or continuous scroll tracking is needed. Callbacks register timelines with the active `gsap.matchMedia` context so changes to breakpoints and motion preferences revert them. Cleanup disconnects observation and drops pending callbacks.
 
 The controller reads timing, travel and breakpoint values from [tokens](data/tokens.json) and converts the CSS Bézier control points for CustomEase. No hidden initial CSS is required. React focuses committed comparisons in a layout effect. Short CSS feedback belongs to the rendered nodes so removing stale results cancels their feedback without an exit queue.
 
@@ -51,14 +59,14 @@ Route handlers parse input, authenticate, invoke one service operation and seria
 
 ## 3. Data model
 
-All IDs are opaque UUIDs unless the auth provider requires another format. References displayed to humans are nonsecret lookup labels. Use UTC timestamps for instants and retain original London local input where meaning depends on it. Currency is `GBP`; monetary fields store integer pence with validated safe ranges. Financial corrections add records instead of deleting evidence.
+All IDs are opaque UUIDs unless the auth provider requires another format. References displayed to humans are nonsecret lookup labels. Use UTC timestamps for instants and retain original Islamabad local input where meaning depends on it. Currency is `PKR`; monetary fields store integer paisa with validated safe ranges. Financial corrections add records instead of deleting evidence.
 
 | Entity | Essential fields and integrity |
 |---|---|
 | `Location` / `FareZone` | Canonical ID, type, label, terminal or normalized approved postcode zone, enabled flag; free address text alone cannot select a tariff |
 | `VehicleClass` | Name, passenger limit, standard-bag limit/definition, display order, enabled flag |
 | `TariffVersion` | Draft/published/retired, version, author, published timestamp, policy version; published content immutable |
-| `FareRule` | Tariff version, origin, destination, vehicle class, pence, effective pickup interval, explicit inclusion line items; overlapping active matches rejected |
+| `FareRule` | Tariff version, origin, destination, vehicle class, paisa, effective pickup interval, explicit inclusion line items; overlapping active matches rejected |
 | `Quote` / `QuoteOption` | Canonical journey, fingerprint, server expiry, source `tariff` or `manual`, amounts and policy snapshots, eligible class options; immutable |
 | `QuoteEnquiry` | Unsupported/special journey, contact, reason, staff review state; no fictitious total; manager offer becomes a `Quote` |
 | `Booking` | Unique reference, current revision, state, source, booker/traveller contact, payment preference, optimistic version, timestamps |
@@ -68,7 +76,7 @@ All IDs are opaque UUIDs unless the auth provider requires another format. Refer
 | `Assignment` | Booking revision, chosen driver/vehicle, reviewed busy interval, rationale, passenger-details release timestamp |
 | `ResourceReservation` | Resource, booking revision or blackout reason, start/end, active flag; no active overlaps per resource |
 | `PaymentObligation` | Booking, accepted booking revision, version, base charge, currency, method preference, projected state, collection pause and optional due date; absent until acceptance |
-| `ChargeAdjustment` | Obligation/version, signed pence adjustment, policy, actor, reason, accepted revision/agreement evidence; immutable; resulting charge cannot be negative |
+| `ChargeAdjustment` | Obligation/version, signed paisa adjustment, policy, actor, reason, accepted revision/agreement evidence; immutable; resulting charge cannot be negative |
 | `CollectionInstruction` | Obligation version, booking revision, positive amount/context, authorized/invalidated state, manager authorization where required; cancellation/no-show fees require a new instruction |
 | `PaymentAttempt` | Obligation + instruction/version, local attempt ID, provider object IDs, requested amount, status, idempotency key; one unresolved attempt per obligation |
 | `PaymentTransaction` | Append-only received/refunded/corrected cash or provider amounts, external unique identity, actor/time, related attempt; immutable financial facts |
@@ -117,7 +125,7 @@ Use `422` for field validation, `401/403` for auth, `404` for absent/inaccessibl
 | `POST /api/guest/checkout` | Current authorized collection instruction + preference → existing/new hosted session URL | Positive authoritative balance, current obligation version, no hold/unresolved attempt; never changes journey state |
 | `POST /api/guest/resend-access` | Reference + email → generic acknowledgement | Rate limited; never confirms that a booking/email pair exists |
 
-Journey input includes `originId`, `destinationId`, `pickupLocalDate`, `pickupLocalTime`, `timeZone`, optional explicit offset for an overlap, `passengers`, `bags`. The server fixes the service zone to `Europe/London` and verifies the offset. Quote results include `availableUntil`, `currency`, `pricePence`, `capacity`, `eligible`, `ineligibilityReasons`, `inclusions` and `confirmationMode: "operator"`. No quote result may claim a reserved vehicle.
+Journey input includes `originId`, `destinationId`, `pickupLocalDate`, `pickupLocalTime`, `timeZone`, optional explicit offset for an overlap, `passengers`, `bags`. The server fixes the service zone to `Asia/Karachi` and verifies the offset. Quote results include `availableUntil`, `currency`, `priceMinor`, `capacity`, `eligible`, `ineligibilityReasons`, `inclusions` and `confirmationMode: "operator"`. No quote result may claim a reserved vehicle.
 
 ### Staff and integration endpoints
 
@@ -136,7 +144,7 @@ Journey input includes `originId`, `destinationId`, `pickupLocalDate`, `pickupLo
 | `POST .../:id/complete` / `.../no-show` | Operational closure with reason where required | Dispatcher/manager |
 | `POST .../:id/cash-payments` | Actual collected amount + evidence → cash ledger fact | Dispatcher/manager |
 | `POST .../:id/authorize-collection` | Approved versioned charge/context → current collection instruction | Manager for cancellation/no-show fees and overrides; normal confirmation creates its own instruction |
-| `POST /api/staff/refunds` | Original payment, pence and reason → refund attempt | Manager |
+| `POST /api/staff/refunds` | Original payment, paisa and reason → refund attempt | Manager |
 | `POST /api/staff/tariffs/drafts` / `.../:id/publish` | Draft, validate, preview and atomically publish rates | Manager |
 | `GET/POST /api/staff/resources` / `.../blackouts` | Manage true roster and unavailable intervals | Manager; dispatcher can record approved unavailability |
 | `POST /api/webhooks/stripe` | Raw signed provider payload → durable event ingestion | Provider signature, not staff auth |

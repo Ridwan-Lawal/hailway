@@ -68,9 +68,9 @@ test("submit, select and edit during the opening and comparison feedback", async
       return entry;
     });
   expect(await page.locator(".type-price").allTextContents()).toEqual([
-    "£70",
-    "£95",
-    "£90",
+    "PKR 3,000",
+    "PKR 4,500",
+    "PKR 5,500",
   ]);
   await page.keyboard.press("Tab");
   await page.keyboard.press("Tab");
@@ -78,7 +78,7 @@ test("submit, select and edit during the opening and comparison feedback", async
     page.locator("label:has(input[type=radio]:focus-visible)"),
   ).toHaveCSS("outline-style", "solid");
   await page.keyboard.press("Space");
-  await expect(page.locator("#selection")).toContainText("£70");
+  await expect(page.locator("#selection")).toContainText("PKR 3,000");
   await page.getByLabel("Bags").fill("3");
   expect(
     await page
@@ -104,9 +104,9 @@ test("repeated comparisons use the latest route and capacity immediately", async
   await submit();
   await submit();
   expect(await page.locator(".type-price").allTextContents()).toEqual([
-    "£90",
-    "£120",
-    "£110",
+    "PKR 3,500",
+    "PKR 5,000",
+    "PKR 6,500",
   ]);
   await expect(page.getByRole("radio")).toHaveAccessibleName(
     "Choose People carrier",
@@ -122,7 +122,7 @@ test("anchors, rapid scroll and resizing leave the content visible", async ({
 }) => {
   await start(page);
   await expect(page.locator(hero)).not.toHaveCSS("transform", "none");
-  await page.locator('header a[href="#vehicles"]').press("Enter");
+  await page.locator('footer a[href="#vehicles"]').press("Enter");
   await expect(page.locator("#vehicles")).toBeFocused();
   await expect(page.locator("#vehicles")).toHaveCSS("outline-style", "solid");
   await page.evaluate(() => scrollTo(0, document.body.scrollHeight));
@@ -169,7 +169,7 @@ test("reduced motion keeps immediate prices and native disclosure behaviour", as
   await start(page);
   await settled(page);
   await page.locator("button[type=submit]").press("Enter");
-  await expect(page.locator(".type-price").first()).toHaveText("£70");
+  await expect(page.locator(".type-price").first()).toHaveText("PKR 3,000");
   await expect(page.locator(".journey-details")).toHaveCSS(
     "animation-name",
     "none",
@@ -187,7 +187,7 @@ test.describe("server content", () => {
   }) => {
     await page.goto("/");
     await expect(page.locator("#hero-title")).toBeVisible();
-    await page.locator('header a[href="#contact"]').click();
+    await page.locator('footer a[href="#contact"]').click();
     await expect(page.locator("#contact")).toBeInViewport();
     await page.locator("summary").first().press("Enter");
     await expect(page.locator("details[open] p")).toBeVisible();

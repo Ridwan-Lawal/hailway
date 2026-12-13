@@ -13,8 +13,8 @@ import {
 
 const sample = validateJourney(
   {
-    originId: "heathrow_t5",
-    destinationId: "paddington_station",
+    originId: "islamabad_airport",
+    destinationId: "blue_area",
     pickupLocalDate: "2027-01-15",
     pickupLocalTime: "10:30",
     passengers: "2",
@@ -33,8 +33,8 @@ function priced(changes: Partial<ValidatedJourney> = {}) {
 }
 
 test.each([
-  ["heathrow_t5", "paddington_station", [7000, 9500, 9000]],
-  ["gatwick_south", "victoria_station", [9000, 12000, 11000]],
+  ["islamabad_airport", "blue_area", [300000, 450000, 550000]],
+  ["islamabad_airport", "f7_markaz", [350000, 500000, 650000]],
 ] as const)(
   "prices %s to %s per vehicle in display order",
   (originId, destinationId, prices) => {
@@ -44,7 +44,7 @@ test.each([
       "executive",
       "people_carrier",
     ]);
-    expect(options.map((option) => option.pricePence)).toEqual(prices);
+    expect(options.map((option) => option.priceMinor)).toEqual(prices);
     expect(
       compareFares({
         ...journey,
@@ -56,16 +56,20 @@ test.each([
 );
 
 test("requires an exact pair", () => {
-  for (const originId of ["Heathrow_t5", "heathrow_t5 ", "gatwick_south"]) {
+  for (const originId of [
+    "Islamabad_airport",
+    "islamabad_airport ",
+    "f7_markaz",
+  ]) {
     expect(compareFares({ ...journey, originId })).toEqual({
       kind: "unsupported",
     });
   }
 });
-test("formats GBP without losing pennies", () => {
-  expect(formatFare(7000)).toBe("£70");
-  expect(formatFare(125050)).toBe("£1,250.50");
-  expect(formatFare(9501)).toBe("£95.01");
+test("formats PKR and preserves fractional rupees", () => {
+  expect(formatFare(300000)).toBe("PKR 3,000");
+  expect(formatFare(125050)).toBe("PKR 1,250.50");
+  expect(formatFare(9501)).toBe("PKR 95.01");
 });
 
 test.each([
@@ -88,14 +92,22 @@ test.each([
       carrier,
     ]);
     expect(kind).toBe(carrier.length ? "no-fit" : "priced");
-    expect(options.map((option) => option.pricePence)).toEqual([
-      7000, 9500, 9000,
+    expect(options.map((option) => option.priceMinor)).toEqual([
+      300000, 450000, 550000,
     ]);
   },
 );
 
 describe("fixture integrity", () => {
   const copy = () => structuredClone(fixture);
+  test.each(["currency", "timeZone", "minorUnit"] as const)(
+    "rejects mismatched regional %s",
+    (field) => {
+      const data = copy();
+      data[field] = "invalid";
+      expect(() => readDemoFares(data)).toThrow(InvalidFareFixture);
+    },
+  );
   test("uses display order even if the JSON list is rearranged", () => {
     const data = copy();
     data.vehicleClasses.reverse();
@@ -133,14 +145,14 @@ describe("fixture integrity", () => {
     null,
   ])("rejects malformed price %j", (price) => {
     const data = copy();
-    Object.assign(data.routes[0].pricesPence, { saloon: price });
+    Object.assign(data.routes[0].pricesMinor, { saloon: price });
     expect(() => readDemoFares(data)).toThrow(InvalidFareFixture);
   });
   test("rejects missing fares and unrecognised vehicle IDs", () => {
     const data = copy();
-    Reflect.deleteProperty(data.routes[0].pricesPence, "executive");
+    Reflect.deleteProperty(data.routes[0].pricesMinor, "executive");
     expect(() => readDemoFares(data)).toThrow(/executive/);
-    Object.assign(data.routes[0].pricesPence, { executive: 9500, other: 9500 });
+    Object.assign(data.routes[0].pricesMinor, { executive: 9500, other: 9500 });
     expect(() => readDemoFares(data)).toThrow(/vehicle prices/);
   });
   test.each([

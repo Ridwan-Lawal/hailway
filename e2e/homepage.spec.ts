@@ -7,12 +7,12 @@ test.beforeEach(async ({ page }) => {
 
 async function follow(
   page: Page,
-  navigation: "Main" | "Footer",
+
   name: string,
   target: string,
 ) {
   const link = page
-    .getByRole("navigation", { name: navigation })
+    .getByRole("navigation", { name: "On this page" })
     .getByRole("link", { name, exact: true });
   await link.focus();
   await page.keyboard.press("Enter");
@@ -32,7 +32,7 @@ for (const width of [390, 1440]) {
     await page.keyboard.press("Enter");
     await expect(page.locator("main")).toBeFocused();
 
-    await follow(page, "Main", "Journey", "#journey");
+    await follow(page, "Journey", "#journey");
     await page.getByText("Switch example route").click();
     await page.getByLabel("Pickup time").fill("17:45");
     await page.getByLabel("Passengers").fill("4");
@@ -40,7 +40,7 @@ for (const width of [390, 1440]) {
     await page.getByRole("button", { name: "Compare fares" }).click();
     await page.getByRole("radio", { name: "Choose People carrier" }).check();
     const summary = page.getByRole("region", { name: "Your selection" });
-    await expect(summary).toContainText("£110");
+    await expect(summary).toContainText("PKR 6,500");
     const values = () =>
       page
         .locator("form")
@@ -48,19 +48,12 @@ for (const width of [390, 1440]) {
           Object.fromEntries(new FormData(form)),
         );
     const draft = await values();
-    for (const nav of ["Main", "Footer"] as const) {
-      await follow(
-        page,
-        nav,
-        nav === "Main" ? "Vehicles" : "Fleet",
-        "#vehicles",
-      );
-      await follow(page, nav, "How it works", "#how-it-works");
-      await follow(page, nav, "Contact", "#contact");
-    }
+    await follow(page, "Vehicles", "#vehicles");
+    await follow(page, "How it works", "#how-it-works");
+    await follow(page, "Contact", "#contact");
     await page.getByRole("link", { name: "Compare cars" }).click();
     await expect(page.locator("#vehicles")).toBeFocused();
-    await follow(page, "Footer", "Journey", "#journey");
+    await follow(page, "Journey", "#journey");
     await page.getByRole("link", { name: "Back to top" }).click();
     await expect(page.locator("#top")).toBeFocused();
     expect(await page.evaluate(() => scrollY)).toBe(0);
@@ -68,8 +61,8 @@ for (const width of [390, 1440]) {
     await expect(
       page.getByRole("radio", { name: "Choose People carrier" }),
     ).toBeChecked();
-    await expect(summary).toContainText("£110");
-    await expect(summary).toContainText("17:45 London time");
+    await expect(summary).toContainText("PKR 6,500");
+    await expect(summary).toContainText("17:45 Pakistan time");
     await expect(summary).toContainText("4 passengers · 3 bags");
   });
 }
@@ -77,12 +70,10 @@ for (const width of [390, 1440]) {
 test("contact examples open and close from the keyboard without sending any details", async ({
   page,
 }) => {
-  await follow(page, "Main", "Contact", "#contact");
+  await follow(page, "Contact", "#contact");
   const section = page.getByRole("region", { name: "Going somewhere else?" });
-  await expect(section.locator("summary")).toHaveText([
-    "WhatsApp",
-    "Telephone",
-    "Email",
+  await expect(section.locator("summary .type-h4")).toHaveText([
+    "Example email",
   ]);
   const requests: string[] = [];
   page.on("request", (request) => {
@@ -92,6 +83,10 @@ test("contact examples open and close from the keyboard without sending any deta
     )
       requests.push(request.url());
   });
+  await page.keyboard.press("Tab");
+  const contact = section.getByRole("link", { name: /Demo WhatsApp/ });
+  await expect(contact).toBeFocused();
+  await expect(contact).toHaveCSS("outline-style", "solid");
   for (const row of await section.locator("details").all()) {
     const trigger = row.locator("summary");
     await page.keyboard.press("Tab");
@@ -104,8 +99,12 @@ test("contact examples open and close from the keyboard without sending any deta
     await page.keyboard.press("Space");
     await expect(row.locator("p")).toBeHidden();
   }
-  await expect(section.locator("a,form,input,textarea,button")).toHaveCount(0);
-  await expect(page.locator("a[href]:not([href^='#'])")).toHaveCount(0);
+  await expect(section.locator("form,input,textarea,button")).toHaveCount(0);
+  await expect(
+    page.locator(
+      "a[href]:not([href^='#']):not([href^='/']):not([href^='https://wa.me/']),a[href^='//']",
+    ),
+  ).toHaveCount(0);
   expect(requests).toEqual([]);
 });
 
@@ -116,8 +115,8 @@ for (const reason of ["unsupported direction", "no vehicle fits"]) {
     if (reason === "unsupported direction") {
       await page
         .getByLabel("Pickup", { exact: true })
-        .selectOption("paddington_station");
-      await page.getByLabel("Drop-off").selectOption("heathrow_t5");
+        .selectOption("blue_area");
+      await page.getByLabel("Drop-off").selectOption("islamabad_airport");
     } else {
       await page.getByLabel("Bags").fill("8");
     }
@@ -129,17 +128,22 @@ for (const reason of ["unsupported direction", "no vehicle fits"]) {
         : "None of the sample vehicles",
     );
     await expect(fleet.getByRole("radio")).toHaveCount(0);
+    await expect(
+      fleet.getByRole("link", { name: /Demo WhatsApp/ }),
+    ).toHaveAttribute("href", /^https:\/\/wa\.me\/2349058972790\?text=/);
     await fleet.getByRole("link", { name: "Contact options" }).click();
     await expect(page.locator("#contact")).toBeFocused();
-    await page.getByText("Telephone", { exact: true }).click();
+    await page.getByText("Example email", { exact: true }).click();
     await expect(page.locator("details[open] p")).toBeVisible();
     await fleet.getByRole("link", { name: "Edit journey" }).click();
     await expect(page.locator("#journey")).toBeFocused();
     if (reason === "unsupported direction") {
       await expect(page.getByLabel("Pickup", { exact: true })).toHaveValue(
-        "paddington_station",
+        "blue_area",
       );
-      await expect(page.getByLabel("Drop-off")).toHaveValue("heathrow_t5");
+      await expect(page.getByLabel("Drop-off")).toHaveValue(
+        "islamabad_airport",
+      );
     } else await expect(page.getByLabel("Bags")).toHaveValue("8");
   });
 }

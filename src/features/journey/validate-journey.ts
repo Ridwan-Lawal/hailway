@@ -1,5 +1,5 @@
 import { locations } from "../../../data/demo-fares.json";
-import { parsePickupDate, resolvePickup } from "./london-time";
+import { parsePickupDate, resolvePickup } from "./service-time";
 
 export type JourneyInput = {
   originId: string;

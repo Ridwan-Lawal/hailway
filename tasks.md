@@ -28,9 +28,10 @@ Verified 12 December 2026 with Node.js 24.21.0, pnpm 12.8.1, Next.js 16.5.1, Rea
 - [x] 009 — Completed homepage navigation, the three journey steps, arrivals photography, local WhatsApp, telephone and email disclosures, comparison fallback links and the footer. Verified keyboard navigation, retained values and selection, and no contact submission. Reviewed Chrome at 320, 390, 768, 1024, 1440 and 1920 px and checked 200% text reflow. Token consistency, lint, typecheck, formatting, 83 unit tests, production build, 12 Playwright tests and whitespace checks passed. Review the [desktop](references/homepage-review/009/homepage-1440.png), [tablet](references/homepage-review/009/homepage-768.png), [phone](references/homepage-review/009/homepage-390.png), [contact disclosure](references/homepage-review/009/contact-390.png) and [unsupported route](references/homepage-review/009/unsupported-390.png) before Prompt 010.
 - [x] 010 — Implemented scoped GSAP entrances, one-shot scroll sequences and interruptible CSS feedback. Verified submission during motion, editing, rapid comparisons, focus, anchor jumps, resizing, runtime preference changes, development remount cleanup and marketing content without JavaScript. Reviewed production Chrome at 320, 390, 768, 1024, 1440 and 1920 px with narrow reflow checks at 200% text size. Token consistency, lint, typecheck, formatting, 83 unit tests, production build, 18 Playwright tests and whitespace checks passed. Review the [frames and performance measurements](references/homepage-review/010/README.md) before Prompt 011. The opening costs additional main thread time and 49,970 compressed JS bytes.
 - [x] 011 — Completed the local M1 audit and [review package](references/homepage-review/011/README.md). Verified the frozen install, token consistency, lint, typecheck, formatting, 83 unit tests, build, 22 Chrome tests and whitespace. Checked ten widths and 200% text enlargement, forced colours, keyboard, axe, reduced motion, Firefox and WebKitGTK smoke scenarios. Mobile Lighthouse performance reached 88 with 2.94 s LCP and 301 ms blocking. See the report for the isolated throttled timeout.
+- [x] 014 — Reproduced skipped openings and offscreen reveals. Removed elapsed-time seeking, kept the server layout visible and introduced cars and steps individually. Verified real-time development and production playback, the production build, token consistency, lint, typecheck, formatting, 83 unit tests and 24 Chrome tests. The [motion review](references/homepage-review/014/README.md) includes continuous recordings and performance trade-offs. Creative approval remains pending.
 - [ ] External review — Confirm presenting device, Safari and screen-reader behaviour, hosting approval, image usage and private access before sharing a URL. No deployment or M2 work approved.
 
-**Meaningful checks:** eligible/ineligible classes, fixture directionality, unsupported route, all classes too small, empty/fractional counts, London clock changes, changed inputs clearing results, and sample selection. Do not invent artificial loading delays to make local fixture access seem remote.
+**Meaningful checks:** eligible/ineligible classes, fixture directionality, unsupported route, all classes too small, empty/fractional counts, Pakistan midnight and calendar rollover, changed inputs clearing results, and sample selection. Do not invent artificial loading delays to make local fixture access seem remote.
 
 **Exit:** a visitor can compare the first route, change the party to four passengers/three bags, understand why the people carrier fits, and try the second route. Provide captures and the exact verification results. This satisfies the immediate design demonstration; broader production planning remains available.
 
@@ -103,3 +104,36 @@ Verified 12 December 2026 with Node.js 24.21.0, pnpm 12.8.1, Next.js 16.5.1, Rea
 ## Working cadence for Codex
 
 Implement one vertical slice, verify its high-risk behavior and report the result before starting the next slice. Report changed files, visible behavior, checks actually run, known limitations and the next task. Update task status with evidence; never mark the entire milestone done from a screenshot or a successful build alone. Keep the scope small enough that the developer can review the code and explain its important decisions.
+
+## Prompt 015 — Customer demonstration
+
+- [x] A — Verified the M1 tag and existing development motion at 390 and 1440 px. Added shared layout, in-memory session and typed fictional contact configuration. No change to the fare fixture.
+- [x] B — Generated a matched three-vehicle set, aligned and exported individual WebPs, checked the warm-white comparison and recorded provenance. Terminal photographs retained.
+- [x] C — Added shared navigation, native mobile dialog, footer and distinct Fleet, Services and About layouts. Connected homepage service navigation. Browser review follows in G.
+- [x] D — Connected the shared draft and comparison to /book and /book/review, with local completion, editing, selection changes and missing-session recovery. Validation and eligibility are shared with the homepage.
+- [x] E — Shared native contact previews and the FAQ use fictional details only. Added Contact links for unsupported and no-fit journeys. FAQ payment options are proposed.
+- [x] F — Shared motion tokens and scoped GSAP media contexts now drive editorial entries, fleet subjects and booking progress. Added native dialog animation and reduced-motion styles. First development walkthrough reached completion. Final checks and adjustments follow in G.
+- [x] G — Built all eight public routes. Token check, lint, types, formatting, 83 unit tests, 31 Chrome browser tests and Git whitespace check passed. Verified ordinary GSAP playback in development and production, both review paths, reduced motion, eight viewport widths, 200% forced-colour reflow, nine served assets and Firefox and WebKitGTK smoke journeys. See [screens, recordings, measurements and limitations](references/homepage-review/015/README.md). Physical devices, Safari, assistive technology, creative review, asset clearance and deployment approval remain open.
+
+## Prompt 016 — Integrated acceptance
+
+- [x] Reproduced and blocked completion at or after pickup. Preserved the editable draft, cleared the vehicle and comparison, focused recovery and tested resubmission.
+- [x] Reduced comparison photograph transfers at phone dimensions. Verified decoded resolution, original asset integrity and earlier form readiness across repeated throttled runs.
+- [x] Verified the production build, eight routes, keyboard interaction, motion, enlarged forced-colour layouts and [final review evidence](references/homepage-review/016/README.md). Token, lint, type, formatting, 83 unit tests, 33 Chrome tests and Git whitespace checks passed. Firefox and WebKitGTK smoke journeys passed.
+- [x] Prepared the [checkpoint commands](references/homepage-review/016/release.md), rehearsal sequence and protected-preview checklist. The M1 tag is unchanged.
+- [ ] External review, physical devices, Safari and screen readers, approval to commit, operator and asset clearance, private hosting approval and hosted checks. Slow-phone performance remains below target. No deployment or operational work has begun.
+
+## Prompt 015B — Islamabad demonstration
+
+- [x] Localised all eight routes, updated the two directional fares and retained seat and luggage limits. Replaced the former market’s time utilities with service-zone validation and seven-day calendar defaults.
+- [x] Prepared the yellow taxi, graphite executive and white passenger van, plus four illustrative airport scenes. Verified responsive comparisons after fixing stale optimiser URLs and contact contrast.
+- [x] Added labelled developer WhatsApp links and kept the example email local. Verified the greeting through interception without sending a message.
+- [x] Passed token, lint, type, formatting, unit (89), production build, Chrome browser (36) and whitespace checks. Recorded [screens, motion and verification](references/homepage-review/015B/README.md).
+- [ ] Obtain creative review before the next acceptance pass. Deployment and operator-dependent functionality require separate approval.
+
+## Prompt 016 — Islamabad acceptance
+
+- [x] Confirmed the original M1 commit and tag. Reproduced a partial obstruction of the fleet action at 768 px. Changed the tablet contact placement and added an edge hit test that failed on the previous build and passed after correction.
+- [x] Verified eight production routes, six route and class combinations through restart, both reverse journeys, playback, intercepted WhatsApp requests and responsive layouts. Passed 89 unit tests and 37 Chrome browser tests. See [review evidence](references/homepage-review/016/islamabad/README.md).
+- [x] Prepared the [local release proposal and protected hosting checklist](references/homepage-review/016/islamabad/release.md).
+- [ ] Obtain authorisation for a checkpoint and separately for any hosted preview. Verify devices and assistive technology with a reviewer. No operational work authorised.

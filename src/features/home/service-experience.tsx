@@ -1,3 +1,4 @@
+import Link from "next/link";
 import Image from "next/image";
 
 export function ServiceExperience() {
@@ -35,6 +36,13 @@ export function ServiceExperience() {
               <path d="M3 17 17 3M3 3h14v14" />
             </svg>
           </a>
+          <Link
+            prefetch={false}
+            href="/services"
+            className="inline-action ml-5 hover:text-inverse-focus"
+          >
+            Our services
+          </Link>
         </div>
       </div>
       {/* A single alpha ramp avoids compositing multiple masks during the reveal. */}
@@ -44,7 +52,7 @@ export function ServiceExperience() {
         height={818}
         unoptimized
         loading="lazy"
-        alt="Black saloon outside a terminal at dusk"
+        alt="Executive sedan outside a terminal at dusk"
         className="w-full h-auto object-cover object-right aspect-[1.55] tablet:aspect-[2.35] @max-5xl:[mask-image:linear-gradient(to_top,black_80%,transparent)] @5xl:aspect-[1923/818] @5xl:col-start-1 @5xl:row-start-1 @5xl:w-[88%] @5xl:justify-self-end @5xl:[mask-image:linear-gradient(to_left,black_57%,transparent_74%)]"
       />
     </section>

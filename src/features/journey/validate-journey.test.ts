@@ -4,10 +4,10 @@ import {
   locations,
   vehicleClasses,
 } from "../../../data/demo-fares.json";
-import { defaultPickupDate } from "./london-time";
+import { defaultPickupDate } from "./service-time";
 import { validateJourney, type JourneyInput } from "./validate-journey";
 
-const now = Date.parse("2026-01-01T10:30:00Z");
+const now = Date.parse("2026-01-01T05:30:00Z");
 const journey: JourneyInput = {
   originId: initialJourney.originId,
   destinationId: initialJourney.destinationId,
@@ -25,13 +25,13 @@ test("the demo default produces a normalised, serialisable winter pickup", () =>
   expect(check({})).toEqual({
     valid: true,
     journey: {
-      originId: "heathrow_t5",
-      destinationId: "paddington_station",
+      originId: "islamabad_airport",
+      destinationId: "blue_area",
       pickupLocalDate: "2026-01-08",
       pickupLocalTime: "10:30",
-      timeZone: "Europe/London",
-      pickupOffset: "+00:00",
-      pickupInstant: "2026-01-08T10:30:00Z",
+      timeZone: "Asia/Karachi",
+      pickupOffset: "+05:00",
+      pickupInstant: "2026-01-08T05:30:00Z",
       passengers: 2,
       bags: 2,
     },
@@ -63,13 +63,15 @@ test("allows every distinct fixture pair, including unpriced reverse routes", ()
   }
 });
 
-describe("London time", () => {
+describe("Pakistan time", () => {
   test.each([
-    ["2026-03-22T23:30Z", "2026-03-29"],
-    ["2026-10-18T23:30Z", "2026-10-26"],
+    ["2026-01-24T18:59:59.999Z", "2026-01-31"],
+    ["2026-01-24T19:00:00Z", "2026-02-01"],
+    ["2026-12-31T18:59Z", "2027-01-07"],
+    ["2026-12-31T19:00Z", "2027-01-08"],
+    ["2028-02-21T19:00Z", "2028-02-29"],
     ["2026-07-04T23:30Z", "2026-07-12"],
-    ["2026-12-31T23:59Z", "2027-01-07"],
-  ])("adds seven London calendar days at %s", (instant, expected) => {
+  ])("adds seven Islamabad calendar days at %s", (instant, expected) => {
     expect(defaultPickupDate(Date.parse(instant))).toBe(expected);
   });
 
@@ -116,35 +118,39 @@ describe("London time", () => {
   });
 
   test.each([
-    ["2026-03-29", "01:00", /skipped/],
-    ["2026-03-29", "01:59", /skipped/],
-    ["2026-10-25", "01:00", /twice/],
-    ["2026-10-25", "01:59", /twice/],
-  ] as const)(
-    "rejects %s %s with clock-change guidance",
-    (pickupLocalDate, pickupLocalTime, message) => {
-      expect(check({ pickupLocalDate, pickupLocalTime })).toMatchObject({
-        valid: false,
-        errors: { pickupLocalTime: expect.stringMatching(message) },
-      });
-    },
-  );
-
-  test.each([
-    ["2026-03-29", "00:59", "2026-03-29T00:59:00Z", "+00:00"],
-    ["2026-03-29", "02:00", "2026-03-29T01:00:00Z", "+01:00"],
-    ["2026-07-20", "00:30", "2026-07-19T23:30:00Z", "+01:00"],
-    ["2026-10-25", "00:59", "2026-10-24T23:59:00Z", "+01:00"],
-    ["2026-10-25", "02:00", "2026-10-25T02:00:00Z", "+00:00"],
+    ["2026-03-29", "01:00", "2026-03-28T20:00:00Z"],
+    ["2026-03-29", "01:59", "2026-03-28T20:59:00Z"],
+    ["2026-10-25", "01:00", "2026-10-24T20:00:00Z"],
+    ["2026-10-25", "01:59", "2026-10-24T20:59:00Z"],
+    ["2026-07-20", "00:00", "2026-07-19T19:00:00Z"],
+    ["2026-07-20", "10:30", "2026-07-20T05:30:00Z"],
+    ["2026-12-31", "23:59", "2026-12-31T18:59:00Z"],
+    ["2027-01-01", "00:00", "2026-12-31T19:00:00Z"],
+    ["2028-03-01", "00:01", "2028-02-29T19:01:00Z"],
   ])(
-    "resolves %s %s using the applicable offset",
-    (pickupLocalDate, pickupLocalTime, pickupInstant, pickupOffset) => {
+    "resolves %s %s at UTC+5 without a seasonal shift",
+    (pickupLocalDate, pickupLocalTime, pickupInstant) => {
       expect(check({ pickupLocalDate, pickupLocalTime })).toMatchObject({
         valid: true,
-        journey: { pickupInstant, pickupOffset },
+        journey: {
+          pickupInstant,
+          pickupOffset: "+05:00",
+          timeZone: "Asia/Karachi",
+        },
       });
     },
   );
+  test("the pickup day becomes yesterday exactly at local midnight", () => {
+    const trip = { pickupLocalDate: "2027-01-01", pickupLocalTime: "23:59" };
+    expect(check(trip, Date.parse("2027-01-01T18:59:59Z"))).toMatchObject({
+      valid: false,
+      errors: { pickupLocalTime: expect.any(String) },
+    });
+    expect(check(trip, Date.parse("2027-01-01T19:00:00Z"))).toMatchObject({
+      valid: false,
+      errors: { pickupLocalDate: expect.any(String) },
+    });
+  });
 });
 
 describe("party size", () => {

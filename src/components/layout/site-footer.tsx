@@ -1,67 +1,68 @@
+import { WhatsApp } from "@/components/layout/whatsapp";
 import Image from "next/image";
+import Link from "next/link";
+import { demo, navigation, services } from "@/lib/demo";
+import { PageLinks } from "./site-header";
+import { Action } from "./action";
 
 export function SiteFooter() {
   return (
-    <footer className="inverse wrap-anywhere">
-      <div className="frame border-t border-inverse-muted/35 flex flex-wrap items-center justify-between gap-x-6 gap-y-3 py-6 tablet:py-8">
-        <Image
-          src="/brand/logo-inverse.svg"
-          width={196}
-          height={40}
-          loading="lazy"
-          alt="Hailway"
-          className="h-auto w-32 tablet:w-40 max-tablet:order-first"
-        />
-        <nav
-          aria-label="Footer"
-          className="type-label flex flex-wrap justify-between gap-x-4 max-tablet:w-full max-tablet:order-1 tablet:gap-x-8"
-        >
+    <footer className="inverse border-t border-inverse-muted/30">
+      <PageLinks />
+      <div className="frame">
+        <div className="footer-columns py-12">
+          <div className="flex flex-col gap-6 items-start">
+            <Link href="/" prefetch={false}>
+              <Image
+                src="/brand/logo-inverse.svg"
+                alt="Hailway"
+                width={164}
+                height={34}
+              />
+            </Link>
+            <Action />
+          </div>
+          <nav aria-label="Footer">
+            {[...navigation, ["/faq", "FAQs"]].map(([href, label]) => (
+              <Link key={href} prefetch={false} href={href}>
+                {label}
+              </Link>
+            ))}
+          </nav>
+          <nav aria-label="Services">
+            {services.map(([id, label]) => (
+              <Link prefetch={false} key={id} href={"/services#" + id}>
+                {label}
+              </Link>
+            ))}
+          </nav>
+          <div className="space-y-2 type-body-small">
+            <p>
+              {demo.name}
+              <br />
+              {demo.area}
+            </p>
+            <WhatsApp>Demo WhatsApp · {demo.whatsapp}</WhatsApp>
+            <p className="text-inverse-muted">Developer contact</p>
+            <p className="mt-3">
+              Example email
+              <br />
+              {demo.email}
+            </p>
+          </div>
+        </div>
+        <div className="flex flex-wrap gap-x-5 py-4 items-center justify-between border-t border-inverse-muted/30">
+          <p className="text-inverse-muted type-caption">
+            AI-generated scenes and vehicles. Illustrative vehicles, capacities
+            and fares. No real bookings or payments.
+          </p>
           <a
-            href="#journey"
-            className="inline-flex items-center min-h-control hover:underline underline-offset-4"
+            className="inline-flex min-h-control items-center gap-3 type-label hover:underline underline-offset-4"
+            href="#top"
           >
-            Journey
+            Back to top <span aria-hidden="true">↑</span>
           </a>
-          <a
-            href="#vehicles"
-            className="inline-flex items-center min-h-control hover:underline underline-offset-4"
-          >
-            Fleet
-          </a>
-          <a
-            href="#how-it-works"
-            className="inline-flex items-center min-h-control hover:underline underline-offset-4"
-          >
-            How it works
-          </a>
-          <a
-            href="#contact"
-            className="inline-flex items-center min-h-control hover:underline underline-offset-4"
-          >
-            Contact
-          </a>
-        </nav>
-        <a
-          href="#top"
-          className="inline-flex gap-2 items-center type-label min-h-control hover:underline underline-offset-4 "
-        >
-          Back to top
-          <svg
-            width="20"
-            height="20"
-            viewBox="0 0 20 20"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="1.6"
-            aria-hidden="true"
-          >
-            <path d="M10 18V2m-7 7 7-7 7 7" />
-          </svg>
-        </a>
-        <p className="w-full max-tablet:order-2 text-inverse-muted type-body-small">
-          AI-generated images illustrate the vehicle classes. Capacities and
-          fares are examples. No real bookings.
-        </p>
+        </div>
       </div>
     </footer>
   );

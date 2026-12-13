@@ -10,7 +10,7 @@ const compare = async (page: Page) => {
 };
 const summary = (page: Page) =>
   page.getByRole("region", { name: "Your selection" });
-const prices = (page: Page) => vehicles(page).getByText(/^£/);
+const prices = (page: Page) => vehicles(page).getByText(/^PKR /);
 
 test.beforeEach(async ({ page }) => {
   await page.clock.setFixedTime(new Date("2026-12-12T12:00:00Z"));
@@ -24,7 +24,7 @@ test("explore, compare and change a single whole-car selection", async ({
   await page.getByRole("link", { name: "Vehicles" }).click();
   await expect(page.locator("#vehicles")).toBeFocused();
   await expect(vehicles(page).getByRole("heading", { level: 3 })).toHaveText([
-    "Saloon",
+    "Standard taxi",
     "Executive",
     "People carrier",
   ]);
@@ -32,26 +32,30 @@ test("explore, compare and change a single whole-car selection", async ({
   await expect(page.getByRole("radio")).toHaveCount(0);
   await page.getByRole("link", { name: "Go to journey" }).click();
   await compare(page);
-  await expect(prices(page)).toHaveText(["£70", "£95", "£90"]);
+  await expect(prices(page)).toHaveText([
+    "PKR 3,000",
+    "PKR 4,500",
+    "PKR 5,500",
+  ]);
   await expect(vehicles(page).getByRole("status").first()).toHaveText(
     "3 vehicles fit your journey.",
   );
   await radio(page, "Executive").check();
   await expect(summary(page)).toContainText(
-    "Heathrow Terminal 5 to Paddington Station, London",
+    "Islamabad International Airport to Blue Area, Islamabad",
   );
-  await expect(summary(page)).toContainText("19 Dec 2026, 10:30 London time");
+  await expect(summary(page)).toContainText("19 Dec 2026, 10:30 Pakistan time");
   await expect(summary(page)).toContainText("2 passengers · 2 bags");
-  await expect(summary(page)).toContainText("£95");
+  await expect(summary(page)).toContainText("PKR 4,500");
   await expect(summary(page)).toContainText(
     "Sample selection only. No ride has been booked.",
   );
   await summary(page).getByText("Change vehicle").click();
-  await radio(page, "Saloon").check();
+  await radio(page, "Standard taxi").check();
   await expect(radio(page, "Executive")).not.toBeChecked();
-  await expect(summary(page)).toContainText("£70");
+  await expect(summary(page)).toContainText("PKR 3,000");
   await expect(vehicles(page).getByRole("status").last()).toContainText(
-    "Saloon selected. Sample fare £70.",
+    "Standard taxi selected. Sample fare PKR 3,000.",
   );
 });
 
@@ -71,9 +75,13 @@ test("only the people carrier fits, including after changing examples", async ({
   await expect(prices(page)).toHaveCount(0);
   await compare(page);
   await expect(vehicles(page)).toContainText(
-    "Gatwick South Terminal to Victoria Station, London",
+    "Islamabad International Airport to F-7 Markaz, Islamabad",
   );
-  await expect(prices(page)).toHaveText(["£90", "£120", "£110"]);
+  await expect(prices(page)).toHaveText([
+    "PKR 3,500",
+    "PKR 5,000",
+    "PKR 6,500",
+  ]);
   await expect(page.getByRole("radio")).toHaveCount(1);
   await radio(page, "People carrier").check();
   await expect(summary(page)).toContainText("4 passengers · 3 bags");
@@ -92,12 +100,10 @@ test("no fit keeps fares, reverse direction has no price, invalid input stays in
   await expect(page.locator("#journey")).toBeFocused();
   await page.getByLabel("Passengers").fill("1");
   await compare(page);
-  await radio(page, "Saloon").check();
+  await radio(page, "Standard taxi").check();
   await expect(summary(page)).toContainText("1 passenger · 0 bags");
-  await page
-    .getByLabel("Pickup", { exact: true })
-    .selectOption("paddington_station");
-  await page.getByLabel("Drop-off").selectOption("heathrow_t5");
+  await page.getByLabel("Pickup", { exact: true }).selectOption("blue_area");
+  await page.getByLabel("Drop-off").selectOption("islamabad_airport");
   await compare(page);
   await expect(vehicles(page)).toContainText("no sample fare");
   await expect(prices(page)).toHaveCount(0);
@@ -123,7 +129,7 @@ test("each edit invalidates all results immediately", async ({ page }) => {
     ["Drop-off", ""],
   ]) {
     await compare(page);
-    await radio(page, "Saloon").check();
+    await radio(page, "Standard taxi").check();
     const control = page.getByLabel(name, { exact: true });
     const prior = await control.inputValue();
     const change = (val: string) =>
@@ -156,15 +162,15 @@ test("keyboard-only completion and native radio navigation", async ({
   await key("Tab");
   await expect(page.getByRole("link", { name: "Edit journey" })).toBeFocused();
   await key("Tab");
-  await expect(radio(page, "Saloon")).toBeFocused();
+  await expect(radio(page, "Standard taxi")).toBeFocused();
   await expect(
     page.locator("label:has(input[type=radio]:focus-visible)"),
   ).toHaveCSS("outline-style", "solid");
   await key("Space");
-  await expect(radio(page, "Saloon")).toBeChecked();
+  await expect(radio(page, "Standard taxi")).toBeChecked();
   await key("ArrowDown");
   await expect(radio(page, "Executive")).toBeChecked();
-  await expect(summary(page)).toContainText("£95");
+  await expect(summary(page)).toContainText("PKR 4,500");
 });
 
 test("phone users can jump from the first car to their selection and back to the form", async ({
@@ -172,7 +178,7 @@ test("phone users can jump from the first car to their selection and back to the
 }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await compare(page);
-  await radio(page, "Saloon").check();
+  await radio(page, "Standard taxi").check();
   await page.getByRole("link", { name: "View summary" }).click();
   await expect(summary(page)).toBeFocused();
   await expect(summary(page)).toBeInViewport();
