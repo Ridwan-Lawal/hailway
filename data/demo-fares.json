@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 2,
+  "demoOnly": true,
+  "notice": "Illustrative journeys, prices and capacities. No real ride can be booked in this preview.",
+  "currency": "GBP",
+  "timeZone": "Europe/London",
+  "priceUnit": "vehicle_per_one_way_journey",
+  "minorUnit": "pence",
+  "oneWayOnly": true,
+  "inferReverseFares": false,
+  "bagDefinition": "One standard suitcase for this demonstration; actual luggage limits require operator approval.",
+  "locations": [
+    {"id": "heathrow_t5", "label": "Heathrow Terminal 5", "kind": "airport_terminal"},
+    {"id": "paddington_station", "label": "Paddington Station, London", "kind": "rail_station"},
+    {"id": "gatwick_south", "label": "Gatwick South Terminal", "kind": "airport_terminal"},
+    {"id": "victoria_station", "label": "Victoria Station, London", "kind": "rail_station"}
+  ],
+  "vehicleClasses": [
+    {"id": "saloon", "name": "Saloon", "passengerLimit": 3, "bagLimit": 2, "displayOrder": 1},
+    {"id": "executive", "name": "Executive", "passengerLimit": 3, "bagLimit": 2, "displayOrder": 2},
+    {"id": "people_carrier", "name": "People carrier", "passengerLimit": 6, "bagLimit": 5, "displayOrder": 3}
+  ],
+  "routes": [
+    {
+      "id": "demo_heathrow_paddington",
+      "originId": "heathrow_t5",
+      "destinationId": "paddington_station",
+      "pricesPence": {"saloon": 7000, "executive": 9500, "people_carrier": 9000}
+    },
+    {
+      "id": "demo_gatwick_victoria",
+      "originId": "gatwick_south",
+      "destinationId": "victoria_station",
+      "pricesPence": {"saloon": 9000, "executive": 12000, "people_carrier": 11000}
+    }
+  ],
+  "initialJourney": {
+    "originId": "heathrow_t5",
+    "destinationId": "paddington_station",
+    "pickupDateOffsetLondonCalendarDays": 7,
+    "pickupLocalTime": "10:30",
+    "passengers": 2,
+    "bags": 2
+  },
+  "demoContacts": {"mode": "local_explanation_only", "whatsapp": null, "phone": null, "email": null},
+  "selectionMessage": "Sample selection only. No ride has been booked."
+}

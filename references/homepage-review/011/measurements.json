@@ -1,0 +1,1936 @@
+{
+  "label": "Hailway Prompt 011, production Chrome 153.0.8010.36, local measurements",
+  "notes": "See README.md for the measurement windows. CDP blocking is a diagnostic approximation. Use Lighthouse for TBT. JS is encoded response body bytes. Timing values are milliseconds.",
+  "lighthouse": {
+    "before": [
+      {
+        "v": "13.4.1",
+        "mode": "mobile",
+        "config": {
+          "rttMs": 150,
+          "throughputKbps": 1638.4,
+          "requestLatencyMs": 562.5,
+          "downloadThroughputKbps": 1474.5600000000002,
+          "uploadThroughputKbps": 675,
+          "cpuSlowdownMultiplier": 4
+        },
+        "score": [
+          [
+            "performance",
+            0.83
+          ],
+          [
+            "accessibility",
+            1
+          ],
+          [
+            "best-practices",
+            1
+          ],
+          [
+            "seo",
+            0.63
+          ]
+        ],
+        "metrics": {
+          "largest-contentful-paint": 3591.7761250000003,
+          "cumulative-layout-shift": 0,
+          "total-blocking-time": 313.5,
+          "first-contentful-paint": 778.11045,
+          "speed-index": 1322.1904057138015
+        },
+        "fail": [
+          "largest-contentful-paint",
+          "total-blocking-time",
+          "max-potential-fid",
+          "interactive",
+          "mainthread-work-breakdown",
+          "bootup-time",
+          "unused-javascript",
+          "is-crawlable",
+          "bf-cache",
+          "image-delivery-insight",
+          "legacy-javascript-insight",
+          "network-dependency-tree-insight",
+          "render-blocking-insight"
+        ],
+        "warn": []
+      },
+      {
+        "v": "13.4.1",
+        "mode": "desktop",
+        "config": {
+          "rttMs": 40,
+          "throughputKbps": 10240,
+          "requestLatencyMs": 0,
+          "downloadThroughputKbps": 0,
+          "uploadThroughputKbps": 0,
+          "cpuSlowdownMultiplier": 1
+        },
+        "score": [
+          [
+            "performance",
+            0.99
+          ],
+          [
+            "accessibility",
+            1
+          ],
+          [
+            "best-practices",
+            1
+          ],
+          [
+            "seo",
+            0.63
+          ]
+        ],
+        "metrics": {
+          "largest-contentful-paint": 935.8268500000001,
+          "cumulative-layout-shift": 0,
+          "total-blocking-time": 45,
+          "first-contentful-paint": 252.47860000000003,
+          "speed-index": 623.6332030810804
+        },
+        "fail": [
+          "unused-javascript",
+          "is-crawlable",
+          "bf-cache",
+          "forced-reflow-insight",
+          "image-delivery-insight",
+          "legacy-javascript-insight",
+          "network-dependency-tree-insight",
+          "render-blocking-insight"
+        ],
+        "warn": []
+      },
+      {
+        "v": "13.4.1",
+        "mode": "mobile",
+        "config": {
+          "rttMs": 150,
+          "throughputKbps": 1638.4,
+          "requestLatencyMs": 562.5,
+          "downloadThroughputKbps": 1474.5600000000002,
+          "uploadThroughputKbps": 675,
+          "cpuSlowdownMultiplier": 4
+        },
+        "score": [
+          [
+            "performance",
+            0.83
+          ],
+          [
+            "accessibility",
+            1
+          ],
+          [
+            "best-practices",
+            1
+          ],
+          [
+            "seo",
+            0.63
+          ]
+        ],
+        "metrics": {
+          "largest-contentful-paint": 3547.4674999999997,
+          "cumulative-layout-shift": 0,
+          "total-blocking-time": 336.4999999999998,
+          "first-contentful-paint": 778.987,
+          "speed-index": 1318.7160618554356
+        },
+        "fail": [
+          "largest-contentful-paint",
+          "total-blocking-time",
+          "max-potential-fid",
+          "interactive",
+          "mainthread-work-breakdown",
+          "bootup-time",
+          "unused-javascript",
+          "is-crawlable",
+          "bf-cache",
+          "forced-reflow-insight",
+          "image-delivery-insight",
+          "legacy-javascript-insight",
+          "network-dependency-tree-insight",
+          "render-blocking-insight"
+        ],
+        "warn": []
+      },
+      {
+        "v": "13.4.1",
+        "mode": "desktop",
+        "config": {
+          "rttMs": 40,
+          "throughputKbps": 10240,
+          "requestLatencyMs": 0,
+          "downloadThroughputKbps": 0,
+          "uploadThroughputKbps": 0,
+          "cpuSlowdownMultiplier": 1
+        },
+        "score": [
+          [
+            "performance",
+            1
+          ],
+          [
+            "accessibility",
+            1
+          ],
+          [
+            "best-practices",
+            1
+          ],
+          [
+            "seo",
+            0.63
+          ]
+        ],
+        "metrics": {
+          "largest-contentful-paint": 778.3579,
+          "cumulative-layout-shift": 0,
+          "total-blocking-time": 20,
+          "first-contentful-paint": 228.35789999999997,
+          "speed-index": 482.733393586086
+        },
+        "fail": [
+          "unused-javascript",
+          "is-crawlable",
+          "bf-cache",
+          "forced-reflow-insight",
+          "image-delivery-insight",
+          "legacy-javascript-insight",
+          "network-dependency-tree-insight",
+          "render-blocking-insight"
+        ],
+        "warn": []
+      },
+      {
+        "v": "13.4.1",
+        "mode": "mobile",
+        "config": {
+          "rttMs": 150,
+          "throughputKbps": 1638.4,
+          "requestLatencyMs": 562.5,
+          "downloadThroughputKbps": 1474.5600000000002,
+          "uploadThroughputKbps": 675,
+          "cpuSlowdownMultiplier": 4
+        },
+        "score": [
+          [
+            "performance",
+            0.87
+          ],
+          [
+            "accessibility",
+            1
+          ],
+          [
+            "best-practices",
+            1
+          ],
+          [
+            "seo",
+            0.63
+          ]
+        ],
+        "metrics": {
+          "largest-contentful-paint": 2803.5752999999995,
+          "cumulative-layout-shift": 0,
+          "total-blocking-time": 366.5,
+          "first-contentful-paint": 839.28765,
+          "speed-index": 1358.4234993372188
+        },
+        "fail": [
+          "largest-contentful-paint",
+          "total-blocking-time",
+          "max-potential-fid",
+          "interactive",
+          "mainthread-work-breakdown",
+          "bootup-time",
+          "unused-javascript",
+          "is-crawlable",
+          "bf-cache",
+          "forced-reflow-insight",
+          "image-delivery-insight",
+          "legacy-javascript-insight",
+          "network-dependency-tree-insight",
+          "render-blocking-insight"
+        ],
+        "warn": []
+      },
+      {
+        "v": "13.4.1",
+        "mode": "desktop",
+        "config": {
+          "rttMs": 40,
+          "throughputKbps": 10240,
+          "requestLatencyMs": 0,
+          "downloadThroughputKbps": 0,
+          "uploadThroughputKbps": 0,
+          "cpuSlowdownMultiplier": 1
+        },
+        "score": [
+          [
+            "performance",
+            1
+          ],
+          [
+            "accessibility",
+            1
+          ],
+          [
+            "best-practices",
+            1
+          ],
+          [
+            "seo",
+            0.63
+          ]
+        ],
+        "metrics": {
+          "largest-contentful-paint": 797.5708,
+          "cumulative-layout-shift": 0,
+          "total-blocking-time": 31,
+          "first-contentful-paint": 234.07080000000002,
+          "speed-index": 534.8860061068603
+        },
+        "fail": [
+          "unused-javascript",
+          "is-crawlable",
+          "bf-cache",
+          "forced-reflow-insight",
+          "image-delivery-insight",
+          "legacy-javascript-insight",
+          "network-dependency-tree-insight",
+          "render-blocking-insight"
+        ],
+        "warn": []
+      }
+    ],
+    "after": [
+      {
+        "v": "13.4.1",
+        "mode": "desktop",
+        "config": {
+          "rttMs": 40,
+          "throughputKbps": 10240,
+          "requestLatencyMs": 0,
+          "downloadThroughputKbps": 0,
+          "uploadThroughputKbps": 0,
+          "cpuSlowdownMultiplier": 1
+        },
+        "score": [
+          [
+            "performance",
+            1
+          ],
+          [
+            "accessibility",
+            1
+          ],
+          [
+            "best-practices",
+            1
+          ],
+          [
+            "seo",
+            0.63
+          ]
+        ],
+        "metrics": {
+          "largest-contentful-paint": 788.4633000000001,
+          "cumulative-layout-shift": 0,
+          "total-blocking-time": 14.5,
+          "first-contentful-paint": 228.9633,
+          "speed-index": 431.28082738203557
+        },
+        "fail": [
+          "unused-javascript",
+          "is-crawlable",
+          "bf-cache",
+          "image-delivery-insight",
+          "legacy-javascript-insight",
+          "network-dependency-tree-insight",
+          "render-blocking-insight"
+        ],
+        "warn": []
+      },
+      {
+        "v": "13.4.1",
+        "mode": "mobile",
+        "config": {
+          "rttMs": 150,
+          "throughputKbps": 1638.4,
+          "requestLatencyMs": 562.5,
+          "downloadThroughputKbps": 1474.5600000000002,
+          "uploadThroughputKbps": 675,
+          "cpuSlowdownMultiplier": 4
+        },
+        "score": [
+          [
+            "performance",
+            0.9
+          ],
+          [
+            "accessibility",
+            1
+          ],
+          [
+            "best-practices",
+            1
+          ],
+          [
+            "seo",
+            0.63
+          ]
+        ],
+        "metrics": {
+          "largest-contentful-paint": 3053.2039999999997,
+          "cumulative-layout-shift": 0,
+          "total-blocking-time": 233.5,
+          "first-contentful-paint": 816.1632,
+          "speed-index": 1136.0997739616307
+        },
+        "fail": [
+          "largest-contentful-paint",
+          "total-blocking-time",
+          "max-potential-fid",
+          "mainthread-work-breakdown",
+          "unused-javascript",
+          "is-crawlable",
+          "bf-cache",
+          "image-delivery-insight",
+          "legacy-javascript-insight",
+          "network-dependency-tree-insight",
+          "render-blocking-insight"
+        ],
+        "warn": []
+      },
+      {
+        "v": "13.4.1",
+        "mode": "desktop",
+        "config": {
+          "rttMs": 40,
+          "throughputKbps": 10240,
+          "requestLatencyMs": 0,
+          "downloadThroughputKbps": 0,
+          "uploadThroughputKbps": 0,
+          "cpuSlowdownMultiplier": 1
+        },
+        "score": [
+          [
+            "performance",
+            1
+          ],
+          [
+            "accessibility",
+            1
+          ],
+          [
+            "best-practices",
+            1
+          ],
+          [
+            "seo",
+            0.63
+          ]
+        ],
+        "metrics": {
+          "largest-contentful-paint": 788.2,
+          "cumulative-layout-shift": 0,
+          "total-blocking-time": 28,
+          "first-contentful-paint": 228.7,
+          "speed-index": 413.6053712579981
+        },
+        "fail": [
+          "unused-javascript",
+          "is-crawlable",
+          "bf-cache",
+          "forced-reflow-insight",
+          "image-delivery-insight",
+          "legacy-javascript-insight",
+          "network-dependency-tree-insight",
+          "render-blocking-insight"
+        ],
+        "warn": []
+      },
+      {
+        "v": "13.4.1",
+        "mode": "mobile",
+        "config": {
+          "rttMs": 150,
+          "throughputKbps": 1638.4,
+          "requestLatencyMs": 562.5,
+          "downloadThroughputKbps": 1474.5600000000002,
+          "uploadThroughputKbps": 675,
+          "cpuSlowdownMultiplier": 4
+        },
+        "score": [
+          [
+            "performance",
+            0.88
+          ],
+          [
+            "accessibility",
+            1
+          ],
+          [
+            "best-practices",
+            1
+          ],
+          [
+            "seo",
+            0.63
+          ]
+        ],
+        "metrics": {
+          "largest-contentful-paint": 2940.7211000000007,
+          "cumulative-layout-shift": 0,
+          "total-blocking-time": 301.1394500000001,
+          "first-contentful-paint": 809.7211,
+          "speed-index": 1302.3966511315293
+        },
+        "fail": [
+          "largest-contentful-paint",
+          "total-blocking-time",
+          "max-potential-fid",
+          "interactive",
+          "mainthread-work-breakdown",
+          "unused-javascript",
+          "is-crawlable",
+          "bf-cache",
+          "forced-reflow-insight",
+          "image-delivery-insight",
+          "legacy-javascript-insight",
+          "network-dependency-tree-insight",
+          "render-blocking-insight"
+        ],
+        "warn": []
+      },
+      {
+        "v": "13.4.1",
+        "mode": "desktop",
+        "config": {
+          "rttMs": 40,
+          "throughputKbps": 10240,
+          "requestLatencyMs": 0,
+          "downloadThroughputKbps": 0,
+          "uploadThroughputKbps": 0,
+          "cpuSlowdownMultiplier": 1
+        },
+        "score": [
+          [
+            "performance",
+            0.99
+          ],
+          [
+            "accessibility",
+            1
+          ],
+          [
+            "best-practices",
+            1
+          ],
+          [
+            "seo",
+            0.63
+          ]
+        ],
+        "metrics": {
+          "largest-contentful-paint": 839.7842499999999,
+          "cumulative-layout-shift": 0,
+          "total-blocking-time": 52.5,
+          "first-contentful-paint": 252.42739999999998,
+          "speed-index": 542.9499445469451
+        },
+        "fail": [
+          "max-potential-fid",
+          "unused-javascript",
+          "is-crawlable",
+          "bf-cache",
+          "forced-reflow-insight",
+          "image-delivery-insight",
+          "legacy-javascript-insight",
+          "network-dependency-tree-insight",
+          "render-blocking-insight"
+        ],
+        "warn": []
+      },
+      {
+        "v": "13.4.1",
+        "mode": "mobile",
+        "config": {
+          "rttMs": 150,
+          "throughputKbps": 1638.4,
+          "requestLatencyMs": 562.5,
+          "downloadThroughputKbps": 1474.5600000000002,
+          "uploadThroughputKbps": 675,
+          "cpuSlowdownMultiplier": 4
+        },
+        "score": [
+          [
+            "performance",
+            0.85
+          ],
+          [
+            "accessibility",
+            1
+          ],
+          [
+            "best-practices",
+            1
+          ],
+          [
+            "seo",
+            0.63
+          ]
+        ],
+        "metrics": {
+          "largest-contentful-paint": 2939.0394,
+          "cumulative-layout-shift": 0,
+          "total-blocking-time": 392.48029999999994,
+          "first-contentful-paint": 806.0393999999999,
+          "speed-index": 1254.5417911792792
+        },
+        "fail": [
+          "largest-contentful-paint",
+          "total-blocking-time",
+          "max-potential-fid",
+          "interactive",
+          "mainthread-work-breakdown",
+          "unused-javascript",
+          "is-crawlable",
+          "bf-cache",
+          "forced-reflow-insight",
+          "image-delivery-insight",
+          "legacy-javascript-insight",
+          "network-dependency-tree-insight",
+          "render-blocking-insight"
+        ],
+        "warn": []
+      }
+    ]
+  },
+  "cdp": {
+    "before": [
+      {
+        "mode": "desktop",
+        "run": 0,
+        "requests": 16,
+        "js": 244870,
+        "cls": 0,
+        "lcp": 296,
+        "ready": 489,
+        "fcp": 296,
+        "blocking": 0,
+        "cpu": 526,
+        "script": 147,
+        "opening": 17,
+        "scroll": 17,
+        "scrollCPU": 238,
+        "submit": 18,
+        "assets": [
+          [
+            "geist_latin-s.p.0wgildi0cnwt9.woff2",
+            29288,
+            97
+          ],
+          [
+            "space_grotesk-s.p.3bk34495xijiu.ttf",
+            64568,
+            118
+          ],
+          [
+            "approach-desktop.webp",
+            136894,
+            113
+          ]
+        ],
+        "lcpElement": "IMG",
+        "tasks": [
+          [
+            120,
+            78
+          ],
+          [
+            231,
+            80
+          ]
+        ],
+        "requestsList": [
+          "/",
+          "/_next/static/media/geist_latin-s.p.0wgildi0cnwt9.woff2",
+          "/_next/static/media/space_grotesk-s.p.3bk34495xijiu.ttf",
+          "/brand/logo.svg",
+          "/_next/static/chunks/2g821nezvoa12.css",
+          "/_next/static/chunks/0r3ikpum82du2.js",
+          "/_next/static/chunks/0x8o2crotl0pg.js",
+          "/_next/static/chunks/3-uhn2nye94t9.js",
+          "/_next/static/chunks/turbopack-2lihmh2pdnr2x.js",
+          "/_next/static/chunks/2gd3f4gf567ne.js",
+          "/_next/static/chunks/0nwyxytq__3zw.js",
+          "/images/hero/approach-desktop.webp",
+          "/images/vehicles/saloon.webp",
+          "/images/vehicles/executive.webp",
+          "/images/vehicles/people-carrier.webp",
+          "/favicon.ico?favicon.1biui26ojjxzf.ico"
+        ]
+      },
+      {
+        "mode": "desktop",
+        "run": 1,
+        "requests": 16,
+        "js": 244870,
+        "cls": 0,
+        "lcp": 232,
+        "ready": 430,
+        "fcp": 208,
+        "blocking": 0,
+        "cpu": 550,
+        "script": 159,
+        "opening": 33,
+        "scroll": 17,
+        "scrollCPU": 225,
+        "submit": 16,
+        "assets": [
+          [
+            "geist_latin-s.p.0wgildi0cnwt9.woff2",
+            29288,
+            50
+          ],
+          [
+            "space_grotesk-s.p.3bk34495xijiu.ttf",
+            64568,
+            52
+          ],
+          [
+            "approach-desktop.webp",
+            136894,
+            69
+          ]
+        ],
+        "lcpElement": "IMG",
+        "tasks": [
+          [
+            64,
+            65
+          ],
+          [
+            160,
+            85
+          ]
+        ],
+        "requestsList": [
+          "/",
+          "/_next/static/media/geist_latin-s.p.0wgildi0cnwt9.woff2",
+          "/_next/static/media/space_grotesk-s.p.3bk34495xijiu.ttf",
+          "/brand/logo.svg",
+          "/_next/static/chunks/2g821nezvoa12.css",
+          "/_next/static/chunks/0r3ikpum82du2.js",
+          "/_next/static/chunks/0x8o2crotl0pg.js",
+          "/_next/static/chunks/3-uhn2nye94t9.js",
+          "/_next/static/chunks/turbopack-2lihmh2pdnr2x.js",
+          "/_next/static/chunks/2gd3f4gf567ne.js",
+          "/_next/static/chunks/0nwyxytq__3zw.js",
+          "/images/hero/approach-desktop.webp",
+          "/images/vehicles/saloon.webp",
+          "/images/vehicles/executive.webp",
+          "/images/vehicles/people-carrier.webp",
+          "/favicon.ico?favicon.1biui26ojjxzf.ico"
+        ]
+      },
+      {
+        "mode": "desktop",
+        "run": 2,
+        "requests": 16,
+        "js": 244870,
+        "cls": 0,
+        "lcp": 212,
+        "ready": 474,
+        "fcp": 212,
+        "blocking": 0,
+        "cpu": 581,
+        "script": 202,
+        "opening": 17,
+        "scroll": 17,
+        "scrollCPU": 217,
+        "submit": 18,
+        "assets": [
+          [
+            "geist_latin-s.p.0wgildi0cnwt9.woff2",
+            29288,
+            43
+          ],
+          [
+            "space_grotesk-s.p.3bk34495xijiu.ttf",
+            64568,
+            46
+          ],
+          [
+            "approach-desktop.webp",
+            136894,
+            67
+          ]
+        ],
+        "lcpElement": "IMG",
+        "tasks": [
+          [
+            73,
+            50
+          ],
+          [
+            145,
+            94
+          ]
+        ],
+        "requestsList": [
+          "/",
+          "/_next/static/media/geist_latin-s.p.0wgildi0cnwt9.woff2",
+          "/_next/static/media/space_grotesk-s.p.3bk34495xijiu.ttf",
+          "/brand/logo.svg",
+          "/_next/static/chunks/2g821nezvoa12.css",
+          "/_next/static/chunks/0r3ikpum82du2.js",
+          "/_next/static/chunks/0x8o2crotl0pg.js",
+          "/_next/static/chunks/3-uhn2nye94t9.js",
+          "/_next/static/chunks/turbopack-2lihmh2pdnr2x.js",
+          "/_next/static/chunks/2gd3f4gf567ne.js",
+          "/_next/static/chunks/0nwyxytq__3zw.js",
+          "/images/hero/approach-desktop.webp",
+          "/images/vehicles/saloon.webp",
+          "/images/vehicles/executive.webp",
+          "/images/vehicles/people-carrier.webp",
+          "/favicon.ico?favicon.1biui26ojjxzf.ico"
+        ]
+      },
+      {
+        "mode": "phone",
+        "run": 0,
+        "requests": 16,
+        "js": 244870,
+        "cls": 0,
+        "lcp": 180,
+        "ready": 422,
+        "fcp": 180,
+        "blocking": 6,
+        "cpu": 520,
+        "script": 164,
+        "opening": 17,
+        "scroll": 17,
+        "scrollCPU": 259,
+        "submit": 20,
+        "assets": [
+          [
+            "geist_latin-s.p.0wgildi0cnwt9.woff2",
+            29288,
+            36
+          ],
+          [
+            "space_grotesk-s.p.3bk34495xijiu.ttf",
+            64568,
+            63
+          ],
+          [
+            "approach-mobile.webp",
+            75148,
+            75
+          ]
+        ],
+        "lcpElement": "IMG",
+        "tasks": [
+          [
+            155,
+            81
+          ]
+        ],
+        "requestsList": [
+          "/",
+          "/_next/static/media/geist_latin-s.p.0wgildi0cnwt9.woff2",
+          "/_next/static/media/space_grotesk-s.p.3bk34495xijiu.ttf",
+          "/brand/logo.svg",
+          "/_next/static/chunks/2g821nezvoa12.css",
+          "/_next/static/chunks/0r3ikpum82du2.js",
+          "/_next/static/chunks/0x8o2crotl0pg.js",
+          "/_next/static/chunks/3-uhn2nye94t9.js",
+          "/_next/static/chunks/turbopack-2lihmh2pdnr2x.js",
+          "/_next/static/chunks/2gd3f4gf567ne.js",
+          "/_next/static/chunks/0nwyxytq__3zw.js",
+          "/images/hero/approach-mobile.webp",
+          "/images/vehicles/saloon.webp",
+          "/images/vehicles/executive.webp",
+          "/images/vehicles/people-carrier.webp",
+          "/favicon.ico?favicon.1biui26ojjxzf.ico"
+        ]
+      },
+      {
+        "mode": "phone",
+        "run": 1,
+        "requests": 16,
+        "js": 244870,
+        "cls": 0,
+        "lcp": 188,
+        "ready": 447,
+        "fcp": 188,
+        "blocking": 18,
+        "cpu": 557,
+        "script": 161,
+        "opening": 17,
+        "scroll": 17,
+        "scrollCPU": 307,
+        "submit": 20,
+        "assets": [
+          [
+            "geist_latin-s.p.0wgildi0cnwt9.woff2",
+            29288,
+            35
+          ],
+          [
+            "space_grotesk-s.p.3bk34495xijiu.ttf",
+            64568,
+            66
+          ],
+          [
+            "approach-mobile.webp",
+            75148,
+            90
+          ]
+        ],
+        "lcpElement": "IMG",
+        "tasks": [
+          [
+            165,
+            91
+          ]
+        ],
+        "requestsList": [
+          "/",
+          "/_next/static/media/geist_latin-s.p.0wgildi0cnwt9.woff2",
+          "/_next/static/media/space_grotesk-s.p.3bk34495xijiu.ttf",
+          "/brand/logo.svg",
+          "/_next/static/chunks/2g821nezvoa12.css",
+          "/_next/static/chunks/0r3ikpum82du2.js",
+          "/_next/static/chunks/0x8o2crotl0pg.js",
+          "/_next/static/chunks/3-uhn2nye94t9.js",
+          "/_next/static/chunks/turbopack-2lihmh2pdnr2x.js",
+          "/_next/static/chunks/2gd3f4gf567ne.js",
+          "/_next/static/chunks/0nwyxytq__3zw.js",
+          "/images/hero/approach-mobile.webp",
+          "/images/vehicles/saloon.webp",
+          "/images/vehicles/executive.webp",
+          "/images/vehicles/people-carrier.webp",
+          "/favicon.ico?favicon.1biui26ojjxzf.ico"
+        ]
+      },
+      {
+        "mode": "phone",
+        "run": 2,
+        "requests": 16,
+        "js": 244870,
+        "cls": 0,
+        "lcp": 172,
+        "ready": 398,
+        "fcp": 172,
+        "blocking": 0,
+        "cpu": 521,
+        "script": 155,
+        "opening": 17,
+        "scroll": 17,
+        "scrollCPU": 380,
+        "submit": 24,
+        "assets": [
+          [
+            "geist_latin-s.p.0wgildi0cnwt9.woff2",
+            29288,
+            38
+          ],
+          [
+            "space_grotesk-s.p.3bk34495xijiu.ttf",
+            64568,
+            63
+          ],
+          [
+            "approach-mobile.webp",
+            75148,
+            72
+          ]
+        ],
+        "lcpElement": "IMG",
+        "tasks": [
+          [
+            136,
+            82
+          ]
+        ],
+        "requestsList": [
+          "/",
+          "/_next/static/media/geist_latin-s.p.0wgildi0cnwt9.woff2",
+          "/_next/static/media/space_grotesk-s.p.3bk34495xijiu.ttf",
+          "/brand/logo.svg",
+          "/_next/static/chunks/2g821nezvoa12.css",
+          "/_next/static/chunks/0r3ikpum82du2.js",
+          "/_next/static/chunks/0x8o2crotl0pg.js",
+          "/_next/static/chunks/3-uhn2nye94t9.js",
+          "/_next/static/chunks/turbopack-2lihmh2pdnr2x.js",
+          "/_next/static/chunks/2gd3f4gf567ne.js",
+          "/_next/static/chunks/0nwyxytq__3zw.js",
+          "/images/hero/approach-mobile.webp",
+          "/images/vehicles/saloon.webp",
+          "/images/vehicles/executive.webp",
+          "/images/vehicles/people-carrier.webp",
+          "/favicon.ico?favicon.1biui26ojjxzf.ico"
+        ]
+      },
+      {
+        "mode": "slow",
+        "run": 0,
+        "requests": 16,
+        "js": 244870,
+        "cls": 0.0064906204433956265,
+        "lcp": 2400,
+        "ready": 4135,
+        "fcp": 788,
+        "blocking": 440,
+        "cpu": 1800,
+        "script": 531,
+        "opening": 17,
+        "scroll": 17,
+        "scrollCPU": 893,
+        "submit": 83,
+        "assets": [
+          [
+            "geist_latin-s.p.0wgildi0cnwt9.woff2",
+            29288,
+            982
+          ],
+          [
+            "space_grotesk-s.p.3bk34495xijiu.ttf",
+            64568,
+            2010
+          ],
+          [
+            "approach-mobile.webp",
+            75148,
+            2369
+          ]
+        ],
+        "lcpElement": "IMG",
+        "tasks": [
+          [
+            567,
+            159
+          ],
+          [
+            1000,
+            59
+          ],
+          [
+            2519,
+            312
+          ],
+          [
+            3549,
+            69
+          ],
+          [
+            3664,
+            183
+          ],
+          [
+            4067,
+            67
+          ]
+        ],
+        "requestsList": [
+          "/",
+          "/_next/static/media/geist_latin-s.p.0wgildi0cnwt9.woff2",
+          "/_next/static/media/space_grotesk-s.p.3bk34495xijiu.ttf",
+          "/brand/logo.svg",
+          "/_next/static/chunks/2g821nezvoa12.css",
+          "/_next/static/chunks/0r3ikpum82du2.js",
+          "/_next/static/chunks/0x8o2crotl0pg.js",
+          "/_next/static/chunks/3-uhn2nye94t9.js",
+          "/_next/static/chunks/turbopack-2lihmh2pdnr2x.js",
+          "/_next/static/chunks/2gd3f4gf567ne.js",
+          "/_next/static/chunks/0nwyxytq__3zw.js",
+          "/images/hero/approach-mobile.webp",
+          "/images/vehicles/saloon.webp",
+          "/images/vehicles/executive.webp",
+          "/images/vehicles/people-carrier.webp",
+          "/favicon.ico?favicon.1biui26ojjxzf.ico"
+        ]
+      },
+      {
+        "mode": "slow",
+        "run": 1,
+        "requests": 16,
+        "js": 244870,
+        "cls": 0.0064906204433956265,
+        "lcp": 2416,
+        "ready": 4099,
+        "fcp": 752,
+        "blocking": 427,
+        "cpu": 1781,
+        "script": 511,
+        "opening": 33,
+        "scroll": 17,
+        "scrollCPU": 980,
+        "submit": 78,
+        "assets": [
+          [
+            "geist_latin-s.p.0wgildi0cnwt9.woff2",
+            29288,
+            980
+          ],
+          [
+            "space_grotesk-s.p.3bk34495xijiu.ttf",
+            64568,
+            1985
+          ],
+          [
+            "approach-mobile.webp",
+            75148,
+            2398
+          ]
+        ],
+        "lcpElement": "IMG",
+        "tasks": [
+          [
+            567,
+            133
+          ],
+          [
+            2527,
+            330
+          ],
+          [
+            3562,
+            62
+          ],
+          [
+            3657,
+            166
+          ],
+          [
+            4029,
+            69
+          ]
+        ],
+        "requestsList": [
+          "/",
+          "/_next/static/media/geist_latin-s.p.0wgildi0cnwt9.woff2",
+          "/_next/static/media/space_grotesk-s.p.3bk34495xijiu.ttf",
+          "/brand/logo.svg",
+          "/_next/static/chunks/2g821nezvoa12.css",
+          "/_next/static/chunks/0r3ikpum82du2.js",
+          "/_next/static/chunks/0x8o2crotl0pg.js",
+          "/_next/static/chunks/3-uhn2nye94t9.js",
+          "/_next/static/chunks/turbopack-2lihmh2pdnr2x.js",
+          "/_next/static/chunks/2gd3f4gf567ne.js",
+          "/_next/static/chunks/0nwyxytq__3zw.js",
+          "/images/hero/approach-mobile.webp",
+          "/images/vehicles/saloon.webp",
+          "/images/vehicles/executive.webp",
+          "/images/vehicles/people-carrier.webp",
+          "/favicon.ico?favicon.1biui26ojjxzf.ico"
+        ]
+      },
+      {
+        "mode": "slow",
+        "run": 2,
+        "requests": 16,
+        "js": 244870,
+        "cls": 0.0064906204433956265,
+        "lcp": 2456,
+        "ready": 4135,
+        "fcp": 804,
+        "blocking": 504,
+        "cpu": 2073,
+        "script": 545,
+        "opening": 17,
+        "scroll": 17,
+        "scrollCPU": 1249,
+        "submit": 130,
+        "assets": [
+          [
+            "geist_latin-s.p.0wgildi0cnwt9.woff2",
+            29288,
+            967
+          ],
+          [
+            "space_grotesk-s.p.3bk34495xijiu.ttf",
+            64568,
+            1949
+          ],
+          [
+            "approach-mobile.webp",
+            75148,
+            2422
+          ]
+        ],
+        "lcpElement": "IMG",
+        "tasks": [
+          [
+            278,
+            58
+          ],
+          [
+            608,
+            154
+          ],
+          [
+            984,
+            64
+          ],
+          [
+            2564,
+            374
+          ],
+          [
+            3587,
+            73
+          ],
+          [
+            3704,
+            181
+          ],
+          [
+            4072,
+            62
+          ]
+        ],
+        "requestsList": [
+          "/",
+          "/_next/static/media/geist_latin-s.p.0wgildi0cnwt9.woff2",
+          "/_next/static/media/space_grotesk-s.p.3bk34495xijiu.ttf",
+          "/brand/logo.svg",
+          "/_next/static/chunks/2g821nezvoa12.css",
+          "/_next/static/chunks/0r3ikpum82du2.js",
+          "/_next/static/chunks/0x8o2crotl0pg.js",
+          "/_next/static/chunks/3-uhn2nye94t9.js",
+          "/_next/static/chunks/turbopack-2lihmh2pdnr2x.js",
+          "/_next/static/chunks/2gd3f4gf567ne.js",
+          "/_next/static/chunks/0nwyxytq__3zw.js",
+          "/images/hero/approach-mobile.webp",
+          "/images/vehicles/saloon.webp",
+          "/images/vehicles/executive.webp",
+          "/images/vehicles/people-carrier.webp",
+          "/favicon.ico?favicon.1biui26ojjxzf.ico"
+        ]
+      }
+    ],
+    "after": [
+      {
+        "mode": "desktop",
+        "run": 0,
+        "requests": 17,
+        "js": 183174,
+        "cls": 0,
+        "lcp": 288,
+        "ready": 470,
+        "fcp": 288,
+        "blocking": 0,
+        "cpu": 515,
+        "script": 103,
+        "opening": 17,
+        "scroll": 17,
+        "scrollCPU": 243,
+        "submit": 11,
+        "assets": [
+          [
+            "geist_latin-s.p.0wgildi0cnwt9.woff2",
+            29288,
+            100
+          ],
+          [
+            "space_grotesk_latin_500-s.p.2-4soccbmprox.ttf",
+            19968,
+            101
+          ],
+          [
+            "approach-desktop.webp",
+            136894,
+            127
+          ]
+        ],
+        "lcpElement": "IMG",
+        "tasks": [
+          [
+            197,
+            103
+          ]
+        ],
+        "requestsList": [
+          "/",
+          "/_next/static/media/geist_latin-s.p.0wgildi0cnwt9.woff2",
+          "/_next/static/media/space_grotesk_latin_500-s.p.2-4soccbmprox.ttf",
+          "/brand/logo.svg",
+          "/images/hero/approach-desktop.webp",
+          "/_next/static/chunks/1yx98juta1yq7.css",
+          "/_next/static/chunks/0r3ikpum82du2.js",
+          "/_next/static/chunks/0x8o2crotl0pg.js",
+          "/_next/static/chunks/3-uhn2nye94t9.js",
+          "/_next/static/chunks/turbopack-27u243h3tbor7.js",
+          "/_next/static/chunks/2gd3f4gf567ne.js",
+          "/_next/static/chunks/0uzjfunl7q4fo.js",
+          "/_next/static/chunks/1jukgj5rfewvq.js",
+          "/images/vehicles/saloon.webp",
+          "/images/vehicles/executive.webp",
+          "/images/vehicles/people-carrier.webp",
+          "/favicon.ico?favicon.1biui26ojjxzf.ico"
+        ]
+      },
+      {
+        "mode": "desktop",
+        "run": 1,
+        "requests": 17,
+        "js": 183174,
+        "cls": 0,
+        "lcp": 284,
+        "ready": 487,
+        "fcp": 236,
+        "blocking": 9,
+        "cpu": 590,
+        "script": 120,
+        "opening": 17,
+        "scroll": 17,
+        "scrollCPU": 241,
+        "submit": 10,
+        "assets": [
+          [
+            "geist_latin-s.p.0wgildi0cnwt9.woff2",
+            29288,
+            60
+          ],
+          [
+            "space_grotesk_latin_500-s.p.2-4soccbmprox.ttf",
+            19968,
+            61
+          ],
+          [
+            "approach-desktop.webp",
+            136894,
+            78
+          ]
+        ],
+        "lcpElement": "IMG",
+        "tasks": [
+          [
+            71,
+            62
+          ],
+          [
+            167,
+            128
+          ]
+        ],
+        "requestsList": [
+          "/",
+          "/_next/static/media/geist_latin-s.p.0wgildi0cnwt9.woff2",
+          "/_next/static/media/space_grotesk_latin_500-s.p.2-4soccbmprox.ttf",
+          "/brand/logo.svg",
+          "/images/hero/approach-desktop.webp",
+          "/_next/static/chunks/1yx98juta1yq7.css",
+          "/_next/static/chunks/0r3ikpum82du2.js",
+          "/_next/static/chunks/0x8o2crotl0pg.js",
+          "/_next/static/chunks/3-uhn2nye94t9.js",
+          "/_next/static/chunks/turbopack-27u243h3tbor7.js",
+          "/_next/static/chunks/2gd3f4gf567ne.js",
+          "/_next/static/chunks/0uzjfunl7q4fo.js",
+          "/_next/static/chunks/1jukgj5rfewvq.js",
+          "/images/vehicles/saloon.webp",
+          "/images/vehicles/executive.webp",
+          "/images/vehicles/people-carrier.webp",
+          "/favicon.ico?favicon.1biui26ojjxzf.ico"
+        ]
+      },
+      {
+        "mode": "desktop",
+        "run": 2,
+        "requests": 17,
+        "js": 183174,
+        "cls": 0,
+        "lcp": 224,
+        "ready": 426,
+        "fcp": 224,
+        "blocking": 0,
+        "cpu": 534,
+        "script": 107,
+        "opening": 17,
+        "scroll": 17,
+        "scrollCPU": 268,
+        "submit": 17,
+        "assets": [
+          [
+            "geist_latin-s.p.0wgildi0cnwt9.woff2",
+            29288,
+            49
+          ],
+          [
+            "space_grotesk_latin_500-s.p.2-4soccbmprox.ttf",
+            19968,
+            49
+          ],
+          [
+            "approach-desktop.webp",
+            136894,
+            57
+          ]
+        ],
+        "lcpElement": "IMG",
+        "tasks": [
+          [
+            142,
+            112
+          ]
+        ],
+        "requestsList": [
+          "/",
+          "/_next/static/media/geist_latin-s.p.0wgildi0cnwt9.woff2",
+          "/_next/static/media/space_grotesk_latin_500-s.p.2-4soccbmprox.ttf",
+          "/brand/logo.svg",
+          "/images/hero/approach-desktop.webp",
+          "/_next/static/chunks/1yx98juta1yq7.css",
+          "/_next/static/chunks/0r3ikpum82du2.js",
+          "/_next/static/chunks/0x8o2crotl0pg.js",
+          "/_next/static/chunks/3-uhn2nye94t9.js",
+          "/_next/static/chunks/turbopack-27u243h3tbor7.js",
+          "/_next/static/chunks/2gd3f4gf567ne.js",
+          "/_next/static/chunks/0uzjfunl7q4fo.js",
+          "/_next/static/chunks/1jukgj5rfewvq.js",
+          "/images/vehicles/saloon.webp",
+          "/images/vehicles/executive.webp",
+          "/images/vehicles/people-carrier.webp",
+          "/favicon.ico?favicon.1biui26ojjxzf.ico"
+        ]
+      },
+      {
+        "mode": "phone",
+        "run": 0,
+        "requests": 17,
+        "js": 183174,
+        "cls": 0,
+        "lcp": 204,
+        "ready": 424,
+        "fcp": 204,
+        "blocking": 0,
+        "cpu": 524,
+        "script": 106,
+        "opening": 17,
+        "scroll": 17,
+        "scrollCPU": 373,
+        "submit": 20,
+        "assets": [
+          [
+            "geist_latin-s.p.0wgildi0cnwt9.woff2",
+            29288,
+            29
+          ],
+          [
+            "space_grotesk_latin_500-s.p.2-4soccbmprox.ttf",
+            19968,
+            49
+          ],
+          [
+            "approach-mobile.webp",
+            75148,
+            73
+          ]
+        ],
+        "lcpElement": "IMG",
+        "tasks": [
+          [
+            82,
+            59
+          ],
+          [
+            170,
+            82
+          ]
+        ],
+        "requestsList": [
+          "/",
+          "/_next/static/media/geist_latin-s.p.0wgildi0cnwt9.woff2",
+          "/_next/static/media/space_grotesk_latin_500-s.p.2-4soccbmprox.ttf",
+          "/brand/logo.svg",
+          "/images/hero/approach-mobile.webp",
+          "/_next/static/chunks/1yx98juta1yq7.css",
+          "/_next/static/chunks/0r3ikpum82du2.js",
+          "/_next/static/chunks/0x8o2crotl0pg.js",
+          "/_next/static/chunks/3-uhn2nye94t9.js",
+          "/_next/static/chunks/turbopack-27u243h3tbor7.js",
+          "/_next/static/chunks/2gd3f4gf567ne.js",
+          "/_next/static/chunks/0uzjfunl7q4fo.js",
+          "/_next/static/chunks/1jukgj5rfewvq.js",
+          "/images/vehicles/saloon.webp",
+          "/images/vehicles/executive.webp",
+          "/images/vehicles/people-carrier.webp",
+          "/favicon.ico?favicon.1biui26ojjxzf.ico"
+        ]
+      },
+      {
+        "mode": "phone",
+        "run": 1,
+        "requests": 17,
+        "js": 183174,
+        "cls": 0,
+        "lcp": 160,
+        "ready": 390,
+        "fcp": 160,
+        "blocking": 61,
+        "cpu": 489,
+        "script": 91,
+        "opening": 17,
+        "scroll": 17,
+        "scrollCPU": 397,
+        "submit": 23,
+        "assets": [
+          [
+            "geist_latin-s.p.0wgildi0cnwt9.woff2",
+            29288,
+            32
+          ],
+          [
+            "space_grotesk_latin_500-s.p.2-4soccbmprox.ttf",
+            19968,
+            35
+          ],
+          [
+            "approach-mobile.webp",
+            75148,
+            55
+          ]
+        ],
+        "lcpElement": "IMG",
+        "tasks": [
+          [
+            151,
+            120
+          ]
+        ],
+        "requestsList": [
+          "/",
+          "/_next/static/media/geist_latin-s.p.0wgildi0cnwt9.woff2",
+          "/_next/static/media/space_grotesk_latin_500-s.p.2-4soccbmprox.ttf",
+          "/brand/logo.svg",
+          "/images/hero/approach-mobile.webp",
+          "/_next/static/chunks/1yx98juta1yq7.css",
+          "/_next/static/chunks/0r3ikpum82du2.js",
+          "/_next/static/chunks/0x8o2crotl0pg.js",
+          "/_next/static/chunks/3-uhn2nye94t9.js",
+          "/_next/static/chunks/turbopack-27u243h3tbor7.js",
+          "/_next/static/chunks/2gd3f4gf567ne.js",
+          "/_next/static/chunks/0uzjfunl7q4fo.js",
+          "/_next/static/chunks/1jukgj5rfewvq.js",
+          "/images/vehicles/saloon.webp",
+          "/images/vehicles/executive.webp",
+          "/images/vehicles/people-carrier.webp",
+          "/favicon.ico?favicon.1biui26ojjxzf.ico"
+        ]
+      },
+      {
+        "mode": "phone",
+        "run": 2,
+        "requests": 17,
+        "js": 183174,
+        "cls": 0,
+        "lcp": 184,
+        "ready": 398,
+        "fcp": 184,
+        "blocking": 11,
+        "cpu": 526,
+        "script": 101,
+        "opening": 17,
+        "scroll": 17,
+        "scrollCPU": 345,
+        "submit": 12,
+        "assets": [
+          [
+            "geist_latin-s.p.0wgildi0cnwt9.woff2",
+            29288,
+            39
+          ],
+          [
+            "space_grotesk_latin_500-s.p.2-4soccbmprox.ttf",
+            19968,
+            56
+          ],
+          [
+            "approach-mobile.webp",
+            75148,
+            61
+          ]
+        ],
+        "lcpElement": "IMG",
+        "tasks": [
+          [
+            156,
+            89
+          ]
+        ],
+        "requestsList": [
+          "/",
+          "/_next/static/media/geist_latin-s.p.0wgildi0cnwt9.woff2",
+          "/_next/static/media/space_grotesk_latin_500-s.p.2-4soccbmprox.ttf",
+          "/brand/logo.svg",
+          "/images/hero/approach-mobile.webp",
+          "/_next/static/chunks/1yx98juta1yq7.css",
+          "/_next/static/chunks/0r3ikpum82du2.js",
+          "/_next/static/chunks/0x8o2crotl0pg.js",
+          "/_next/static/chunks/3-uhn2nye94t9.js",
+          "/_next/static/chunks/turbopack-27u243h3tbor7.js",
+          "/_next/static/chunks/2gd3f4gf567ne.js",
+          "/_next/static/chunks/0uzjfunl7q4fo.js",
+          "/_next/static/chunks/1jukgj5rfewvq.js",
+          "/images/vehicles/saloon.webp",
+          "/images/vehicles/executive.webp",
+          "/images/vehicles/people-carrier.webp",
+          "/favicon.ico?favicon.1biui26ojjxzf.ico"
+        ]
+      },
+      {
+        "mode": "slow",
+        "run": 0,
+        "requests": 17,
+        "js": 183174,
+        "cls": 0,
+        "lcp": 2336,
+        "ready": 3153,
+        "fcp": 772,
+        "blocking": 335,
+        "cpu": 1477,
+        "script": 289,
+        "opening": 17,
+        "scroll": 33,
+        "scrollCPU": 1096,
+        "submit": 54,
+        "assets": [
+          [
+            "geist_latin-s.p.0wgildi0cnwt9.woff2",
+            29288,
+            984
+          ],
+          [
+            "space_grotesk_latin_500-s.p.2-4soccbmprox.ttf",
+            19968,
+            766
+          ],
+          [
+            "approach-mobile.webp",
+            75148,
+            2311
+          ]
+        ],
+        "lcpElement": "IMG",
+        "tasks": [
+          [
+            576,
+            148
+          ],
+          [
+            2470,
+            383
+          ],
+          [
+            2987,
+            52
+          ]
+        ],
+        "requestsList": [
+          "/",
+          "/_next/static/media/geist_latin-s.p.0wgildi0cnwt9.woff2",
+          "/_next/static/media/space_grotesk_latin_500-s.p.2-4soccbmprox.ttf",
+          "/brand/logo.svg",
+          "/images/hero/approach-mobile.webp",
+          "/_next/static/chunks/1yx98juta1yq7.css",
+          "/_next/static/chunks/0r3ikpum82du2.js",
+          "/_next/static/chunks/0x8o2crotl0pg.js",
+          "/_next/static/chunks/3-uhn2nye94t9.js",
+          "/_next/static/chunks/turbopack-27u243h3tbor7.js",
+          "/_next/static/chunks/2gd3f4gf567ne.js",
+          "/_next/static/chunks/0uzjfunl7q4fo.js",
+          "/_next/static/chunks/1jukgj5rfewvq.js",
+          "/images/vehicles/saloon.webp",
+          "/images/vehicles/executive.webp",
+          "/images/vehicles/people-carrier.webp",
+          "/favicon.ico?favicon.1biui26ojjxzf.ico"
+        ]
+      },
+      {
+        "mode": "slow",
+        "run": 1,
+        "requests": 17,
+        "js": 183174,
+        "cls": 0,
+        "lcp": 2340,
+        "ready": 3398,
+        "fcp": 872,
+        "blocking": 410,
+        "cpu": 1712,
+        "script": 329,
+        "opening": 33,
+        "scroll": 17,
+        "scrollCPU": 879,
+        "submit": 46,
+        "assets": [
+          [
+            "geist_latin-s.p.0wgildi0cnwt9.woff2",
+            29288,
+            965
+          ],
+          [
+            "space_grotesk_latin_500-s.p.2-4soccbmprox.ttf",
+            19968,
+            747
+          ],
+          [
+            "approach-mobile.webp",
+            75148,
+            2307
+          ]
+        ],
+        "lcpElement": "IMG",
+        "tasks": [
+          [
+            598,
+            170
+          ],
+          [
+            786,
+            63
+          ],
+          [
+            2466,
+            450
+          ],
+          [
+            3076,
+            60
+          ]
+        ],
+        "requestsList": [
+          "/",
+          "/_next/static/media/geist_latin-s.p.0wgildi0cnwt9.woff2",
+          "/_next/static/media/space_grotesk_latin_500-s.p.2-4soccbmprox.ttf",
+          "/brand/logo.svg",
+          "/images/hero/approach-mobile.webp",
+          "/_next/static/chunks/1yx98juta1yq7.css",
+          "/_next/static/chunks/0r3ikpum82du2.js",
+          "/_next/static/chunks/0x8o2crotl0pg.js",
+          "/_next/static/chunks/3-uhn2nye94t9.js",
+          "/_next/static/chunks/turbopack-27u243h3tbor7.js",
+          "/_next/static/chunks/2gd3f4gf567ne.js",
+          "/_next/static/chunks/0uzjfunl7q4fo.js",
+          "/_next/static/chunks/1jukgj5rfewvq.js",
+          "/images/vehicles/saloon.webp",
+          "/images/vehicles/executive.webp",
+          "/images/vehicles/people-carrier.webp",
+          "/favicon.ico?favicon.1biui26ojjxzf.ico"
+        ]
+      },
+      {
+        "mode": "slow",
+        "run": 0,
+        "requests": 17,
+        "js": 183174,
+        "cls": 0,
+        "lcp": 2104,
+        "ready": 2802,
+        "fcp": 748,
+        "blocking": 228,
+        "cpu": 1227,
+        "script": 224,
+        "opening": 17,
+        "scroll": 17,
+        "scrollCPU": 742,
+        "submit": 44,
+        "assets": [
+          [
+            "geist_latin-s.p.0wgildi0cnwt9.woff2",
+            29288,
+            890
+          ],
+          [
+            "space_grotesk_latin_500-s.p.2-4soccbmprox.ttf",
+            19968,
+            763
+          ],
+          [
+            "approach-mobile.webp",
+            75148,
+            2090
+          ]
+        ],
+        "lcpElement": "IMG",
+        "tasks": [
+          [
+            549,
+            155
+          ],
+          [
+            2232,
+            243
+          ],
+          [
+            2510,
+            85
+          ]
+        ],
+        "requestsList": [
+          "/",
+          "/_next/static/media/geist_latin-s.p.0wgildi0cnwt9.woff2",
+          "/_next/static/media/space_grotesk_latin_500-s.p.2-4soccbmprox.ttf",
+          "/brand/logo.svg",
+          "/images/hero/approach-mobile.webp",
+          "/_next/static/chunks/1yx98juta1yq7.css",
+          "/_next/static/chunks/0r3ikpum82du2.js",
+          "/_next/static/chunks/0x8o2crotl0pg.js",
+          "/_next/static/chunks/3-uhn2nye94t9.js",
+          "/_next/static/chunks/turbopack-27u243h3tbor7.js",
+          "/_next/static/chunks/2gd3f4gf567ne.js",
+          "/_next/static/chunks/0uzjfunl7q4fo.js",
+          "/_next/static/chunks/1jukgj5rfewvq.js",
+          "/images/vehicles/saloon.webp",
+          "/images/vehicles/executive.webp",
+          "/images/vehicles/people-carrier.webp",
+          "/favicon.ico?favicon.1biui26ojjxzf.ico"
+        ]
+      },
+      {
+        "mode": "slow",
+        "run": 1,
+        "requests": 17,
+        "js": 183174,
+        "cls": 0,
+        "lcp": 1368,
+        "ready": 3442,
+        "fcp": 740,
+        "blocking": 322,
+        "cpu": 1362,
+        "script": 262,
+        "opening": 17,
+        "scroll": 17,
+        "scrollCPU": 828,
+        "submit": 39,
+        "assets": [
+          [
+            "geist_latin-s.p.0wgildi0cnwt9.woff2",
+            29288,
+            751
+          ],
+          [
+            "space_grotesk_latin_500-s.p.2-4soccbmprox.ttf",
+            19968,
+            668
+          ],
+          [
+            "approach-mobile.webp",
+            75148,
+            1343
+          ]
+        ],
+        "lcpElement": "IMG",
+        "tasks": [
+          [
+            545,
+            126
+          ],
+          [
+            2700,
+            372
+          ]
+        ],
+        "requestsList": [
+          "/",
+          "/_next/static/media/geist_latin-s.p.0wgildi0cnwt9.woff2",
+          "/_next/static/media/space_grotesk_latin_500-s.p.2-4soccbmprox.ttf",
+          "/brand/logo.svg",
+          "/images/hero/approach-mobile.webp",
+          "/_next/static/chunks/1yx98juta1yq7.css",
+          "/_next/static/chunks/0r3ikpum82du2.js",
+          "/_next/static/chunks/0x8o2crotl0pg.js",
+          "/_next/static/chunks/3-uhn2nye94t9.js",
+          "/_next/static/chunks/turbopack-27u243h3tbor7.js",
+          "/_next/static/chunks/2gd3f4gf567ne.js",
+          "/_next/static/chunks/0uzjfunl7q4fo.js",
+          "/_next/static/chunks/1jukgj5rfewvq.js",
+          "/images/vehicles/saloon.webp",
+          "/images/vehicles/executive.webp",
+          "/images/vehicles/people-carrier.webp",
+          "/favicon.ico?favicon.1biui26ojjxzf.ico"
+        ]
+      },
+      {
+        "mode": "slow",
+        "run": 2,
+        "requests": 17,
+        "js": 183174,
+        "cls": 0,
+        "lcp": 1660,
+        "ready": 3443,
+        "fcp": 816,
+        "blocking": 293,
+        "cpu": 1498,
+        "script": 278,
+        "opening": 17,
+        "scroll": 17,
+        "scrollCPU": 1064,
+        "submit": 55,
+        "assets": [
+          [
+            "geist_latin-s.p.0wgildi0cnwt9.woff2",
+            29288,
+            786
+          ],
+          [
+            "space_grotesk_latin_500-s.p.2-4soccbmprox.ttf",
+            19968,
+            697
+          ],
+          [
+            "approach-mobile.webp",
+            75148,
+            1633
+          ]
+        ],
+        "lcpElement": "IMG",
+        "tasks": [
+          [
+            626,
+            111
+          ],
+          [
+            2715,
+            343
+          ]
+        ],
+        "requestsList": [
+          "/",
+          "/_next/static/media/geist_latin-s.p.0wgildi0cnwt9.woff2",
+          "/_next/static/media/space_grotesk_latin_500-s.p.2-4soccbmprox.ttf",
+          "/brand/logo.svg",
+          "/images/hero/approach-mobile.webp",
+          "/_next/static/chunks/1yx98juta1yq7.css",
+          "/_next/static/chunks/0r3ikpum82du2.js",
+          "/_next/static/chunks/0x8o2crotl0pg.js",
+          "/_next/static/chunks/3-uhn2nye94t9.js",
+          "/_next/static/chunks/turbopack-27u243h3tbor7.js",
+          "/_next/static/chunks/2gd3f4gf567ne.js",
+          "/_next/static/chunks/0uzjfunl7q4fo.js",
+          "/_next/static/chunks/1jukgj5rfewvq.js",
+          "/images/vehicles/saloon.webp",
+          "/images/vehicles/executive.webp",
+          "/images/vehicles/people-carrier.webp",
+          "/favicon.ico?favicon.1biui26ojjxzf.ico"
+        ]
+      }
+    ],
+    "incomplete": [
+      {
+        "mode": "slow",
+        "phase": "after",
+        "reason": "Timed out after 30 s waiting for an enabled input on the third attempt. Three further instrumented attempts completed. No root cause established."
+      }
+    ]
+  }
+}

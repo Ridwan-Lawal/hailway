@@ -1,26 +1,233 @@
-@import "tailwindcss";
+@import "tailwindcss" source("../");
+@import "../styles/tokens.css";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+@layer base {
+  html {
+    color-scheme: light;
+    background: var(--color-background);
+    color: var(--color-foreground);
+    @apply type-body;
+  }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+  /* Native date and time picker buttons can receive focus inside the input. */
+  :focus-visible,
+  .field:focus-within:not(:focus) {
+    outline: var(--stroke-focus) solid var(--color-focus);
+    outline-offset: var(--stroke-focus-offset);
+  }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+  :where(time, input[type="date"], input[type="time"], input[type="number"]) {
+    font-variant-numeric: tabular-nums;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@utility frame {
+  width: min(100% - 2 * var(--spacing-gutter), var(--container-marketing));
+  margin-inline: auto;
+}
+
+@layer components {
+  .inverse {
+    --color-focus: var(--color-inverse-focus);
+    color: var(--color-inverse-foreground);
+    background: var(--color-inverse-background);
+  }
+
+  .action {
+    @apply type-body;
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    gap: calc(3 * var(--spacing));
+    min-height: var(--spacing-control);
+    min-width: var(--spacing-control);
+    padding: calc(2 * var(--spacing)) min(8vw, calc(6 * var(--spacing)));
+    font-weight: 550;
+    border: var(--stroke-button) solid currentColor;
+    border-radius: var(--radius-button);
+    color: var(--color-secondary-action-foreground);
+    background: var(--color-secondary-action);
+    cursor: pointer;
+    transition: background-color var(--duration-fast) var(--ease-interaction);
+  }
+
+  .action-primary {
+    background: var(--color-primary-action);
+    color: var(--color-primary-action-foreground);
+    border-radius: var(--radius-primary);
+  }
+
+  .action-text,
+  .action-icon {
+    color: inherit;
+    background: transparent;
+    padding: calc(2 * var(--spacing));
+  }
+
+  .action-text {
+    border-color: transparent;
+    text-decoration: underline;
+    text-underline-offset: 0.25em;
+  }
+
+  .field {
+    @apply type-body;
+    width: 100%;
+    min-width: 0;
+    min-height: var(--spacing-control);
+    padding: calc(2 * var(--spacing)) var(--spacing-inset);
+    border: var(--stroke-field) solid var(--color-control-border);
+    border-radius: var(--radius-field);
+    color: var(--color-foreground);
+    background: var(--color-surface);
+  }
+
+  .field-label {
+    @apply type-label;
+    display: block;
+    margin-bottom: calc(2 * var(--spacing));
+  }
+
+  .field:focus {
+    border-color: var(--color-foreground);
+  }
+
+  .field[aria-invalid="true"] {
+    border-color: var(--color-error);
+  }
+
+  .field-error {
+    @apply type-body-small;
+    margin-top: var(--spacing);
+    color: var(--color-error);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .action:not(:disabled):hover {
+      background: var(--color-muted-foreground);
+    }
+
+    .action-primary:not(:disabled):hover {
+      background: var(--color-primary-action-hover);
+    }
+
+    .action-icon:not(:disabled):hover,
+    .action-text:not(:disabled):hover {
+      background: var(--color-secondary-surface);
+      color: var(--color-foreground);
+    }
+
+    .field:enabled:not([aria-invalid="true"]):hover {
+      border-color: var(--color-foreground);
+    }
+  }
+
+  .action:disabled,
+  .field:disabled {
+    background: var(--color-disabled-surface);
+    color: var(--color-disabled-foreground);
+    border-color: var(--color-divider);
+    opacity: 1;
+    cursor: not-allowed;
+  }
+
+  .divider,
+  .disclosure {
+    border-block-end: var(--stroke-divider) solid var(--color-divider);
+  }
+
+  .disclosure > summary {
+    @apply type-body;
+    min-height: var(--spacing-control);
+    padding-block: calc(3 * var(--spacing));
+    cursor: pointer;
+  }
+
+  .comparison-row {
+    display: grid;
+    align-items: center;
+    gap: var(--spacing-grid-gap);
+    padding: var(--spacing-inset);
+    border-block: var(--stroke-panel) solid var(--color-divider);
+
+    @variant tablet {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr) auto;
+    }
+  }
+
+  .comparison-row:has(input:checked) {
+    background: var(--color-selected-surface);
+    border-color: var(--color-foreground);
+    outline: var(--stroke-selected) solid var(--color-foreground);
+    outline-offset: calc(-1 * var(--stroke-selected));
+  }
+}
+
+@layer components {
+  .disclosure summary path:last-child {
+    transform-box: view-box;
+    transform-origin: center;
+    transition: transform var(--duration-fast) var(--ease-interaction);
+  }
+
+  .disclosure[open] summary path:last-child {
+    transform: rotate(90deg);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .journey-details {
+      animation: journey-in var(--duration-standard) var(--ease-standard);
+    }
+
+    .comparison-row input:checked + span svg {
+      animation: mark-choice var(--duration-fast) var(--ease-interaction);
+    }
+
+    .action-primary > svg,
+    a > svg {
+      transition: translate var(--duration-fast) var(--ease-interaction);
+    }
+
+    .action-primary:active:not(:disabled) > svg {
+      translate: var(--travel-feedback) 0;
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .action-primary:not(:disabled):hover:not(:active) > svg {
+        translate: var(--travel-detail) 0;
+      }
+
+      a[href="#vehicles"]:hover > svg {
+        translate: var(--travel-feedback) calc(-1 * var(--travel-feedback));
+      }
+
+      a[href="#top"]:hover > svg {
+        translate: 0 calc(-1 * var(--travel-feedback));
+      }
+
+      a.underline,
+      .action-text {
+        transition: text-underline-offset var(--duration-fast)
+          var(--ease-interaction);
+      }
+
+      a.underline:hover,
+      .action-text:hover {
+        text-underline-offset: calc(0.25em + var(--travel-feedback));
+      }
+    }
+  }
+}
+
+@keyframes journey-in {
+  from {
+    translate: calc(-1 * var(--travel-detail)) 0;
+    opacity: 0.82;
+  }
+}
+
+@keyframes mark-choice {
+  from {
+    scale: 0.8;
+  }
 }

@@ -1,0 +1,182 @@
+/* Generated from data/tokens.json by pnpm tokens. Do not edit. */
+@theme static {
+  --color-background: #f8f8f5;
+  --color-surface: #ffffff;
+  --color-secondary-surface: #efeee9;
+  --color-foreground: #161615;
+  --color-muted-foreground: #555653;
+  --color-divider: #d1d2cc;
+  --color-control-border: #7e7f7b;
+  --color-primary-action: #ff5a32;
+  --color-primary-action-hover: #ff724d;
+  --color-primary-action-foreground: #161615;
+  --color-secondary-action: #161615;
+  --color-secondary-action-foreground: #f8f8f5;
+  --color-focus: #161615;
+  --color-inverse-focus: #ff724d;
+  --color-error: #a02b19;
+  --color-warning: #774d08;
+  --color-success: #216344;
+  --color-disabled-surface: #e5e5df;
+  --color-disabled-foreground: #555653;
+  --color-selected-surface: #ffffff;
+  --color-inverse-background: #161615;
+  --color-inverse-foreground: #f8f8f5;
+  --color-inverse-muted: #d1d2cc;
+  --font-display: var(--space-grotesk), Arial, sans-serif;
+  --font-sans: var(--geist), Arial, sans-serif;
+  --spacing: 0.25rem;
+  --spacing-inset: 1rem;
+  --spacing-field-gap: 1rem;
+  --spacing-grid-gap: clamp(1rem, 2.5vw, 2.5rem);
+  --spacing-gutter: clamp(1rem, 4vw, 5rem);
+  --spacing-section: clamp(3rem, 7vw, 7rem);
+  --spacing-control: 3rem;
+  --container-compact: 40rem;
+  --container-content: 80rem;
+  --container-marketing: 92rem;
+  --breakpoint-mobile: 22.5rem;
+  --breakpoint-tablet: 45rem;
+  --breakpoint-desktop: 75rem;
+  --breakpoint-wide: 96rem;
+  --radius-field: 0.5rem;
+  --radius-button: 0.75rem;
+  --radius-primary: 100rem;
+  --radius-panel: 1rem;
+  --radius-image: 1.25rem;
+  --ease-standard: cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-entrance: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-exit: cubic-bezier(0.4, 0, 1, 1);
+  --ease-interaction: cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+:root {
+  --stroke-field: 1px;
+  --stroke-button: 1px;
+  --stroke-image: 0px;
+  --stroke-panel: 1px;
+  --stroke-divider: 1px;
+  --stroke-selected: 2px;
+  --stroke-focus: 3px;
+  --stroke-focus-offset: 3px;
+  --duration-immediate: 0ms;
+  --duration-fast: 140ms;
+  --duration-standard: 220ms;
+  --duration-entrance: 480ms;
+  --duration-cinematic: 760ms;
+  --duration-stagger: 48ms;
+  --travel-feedback: 2px;
+  --travel-detail: 6px;
+  --travel-entrance: 12px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --duration-immediate: 0ms;
+    --duration-fast: 0ms;
+    --duration-standard: 0ms;
+    --duration-entrance: 0ms;
+    --duration-cinematic: 0ms;
+    --duration-stagger: 0ms;
+    --travel-feedback: 0px;
+    --travel-detail: 0px;
+    --travel-entrance: 0px;
+  }
+}
+
+@utility type-display-xl {
+  font-family: var(--font-display);
+  font-size: clamp(2.5rem, 0.625rem + 9.5vw, 9.5rem);
+  font-weight: 500;
+  line-height: 0.96;
+  letter-spacing: -0.072em;
+}
+
+@utility type-display {
+  font-family: var(--font-display);
+  font-size: clamp(2.25rem, 1.125rem + 5.5vw, 6rem);
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.065em;
+}
+
+@utility type-h1 {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 1.25rem + 3.75vw, 4.5rem);
+  font-weight: 500;
+  line-height: 1.04;
+  letter-spacing: -0.055em;
+}
+
+@utility type-h2 {
+  font-family: var(--font-display);
+  font-size: clamp(1.75rem, 1.25rem + 2.5vw, 3.5rem);
+  font-weight: 500;
+  line-height: 1.08;
+  letter-spacing: -0.05em;
+}
+
+@utility type-h3 {
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 1.125rem + 1.75vw, 2.5rem);
+  font-weight: 500;
+  line-height: 1.12;
+  letter-spacing: -0.045em;
+}
+
+@utility type-h4 {
+  font-family: var(--font-display);
+  font-size: clamp(1.25rem, 1rem + 1vw, 1.75rem);
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: -0.035em;
+}
+
+@utility type-body-large {
+  font-family: var(--font-sans);
+  font-size: clamp(1.125rem, 1rem + 0.5vw, 1.375rem);
+  font-weight: 400;
+  line-height: 1.45;
+  letter-spacing: -0.02em;
+}
+
+@utility type-body {
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 1.5;
+  letter-spacing: -0.01em;
+}
+
+@utility type-body-small {
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  font-weight: 400;
+  line-height: 1.5;
+  letter-spacing: 0em;
+}
+
+@utility type-label {
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  font-weight: 550;
+  line-height: 1.4;
+  letter-spacing: -0.01em;
+}
+
+@utility type-caption {
+  font-family: var(--font-sans);
+  font-size: 0.8125rem;
+  font-weight: 400;
+  line-height: 1.45;
+  letter-spacing: 0.01em;
+}
+
+@utility type-price {
+  font-family: var(--font-sans);
+  font-size: clamp(1.75rem, 1.25rem + 2.25vw, 3.25rem);
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: -0.045em;
+  font-variant-numeric: tabular-nums;
+}
